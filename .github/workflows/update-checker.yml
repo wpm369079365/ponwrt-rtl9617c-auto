@@ -13,9 +13,9 @@
 name: Update Checker
 
 env:
-  # 跟随 lyq1996/rtl9617c-openwrt 上游；有新的提交时只发提醒，不自动触发构建
-  REPO_URL: https://github.com/lyq1996/rtl9617c-openwrt
-  REPO_BRANCH: refactor
+  # 跟随默认构建源码 crysister/rtl9617c-immortalwrt；有新的提交时只发提醒，不自动触发构建
+  REPO_URL: https://github.com/crysister/rtl9617c-immortalwrt
+  REPO_BRANCH: master
 
 on:
   workflow_dispatch:

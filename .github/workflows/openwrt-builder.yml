@@ -1,5 +1,5 @@
 #
-# 基于 P3TERX/Actions-OpenWrt 模板改造，源码指向 lyq1996/rtl9617c-openwrt（Realtek RTL9617C Taurus PON）
+# 基于 P3TERX/Actions-OpenWrt 模板改造，默认源码 crysister/rtl9617c-immortalwrt（Realtek RTL9617C Taurus PON / ImmortalWrt）
 #
 # File: .github/workflows/openwrt-builder.yml
 # Description: Build RTL9617C OpenWrt (Realtek Taurus 10G-PON) using GitHub Actions
@@ -14,16 +14,16 @@ on:
   workflow_dispatch:
     inputs:
       source:
-        description: '编译源码仓库'
+        description: '编译源码仓库（默认 crysister/immortalwrt，带 KMS/vlmcsd）'
         required: true
-        default: 'lyq1996/rtl9617c-openwrt'
+        default: 'crysister/rtl9617c-immortalwrt'
         type: choice
         options:
-          - lyq1996/rtl9617c-openwrt
           - crysister/rtl9617c-immortalwrt
+          - lyq1996/rtl9617c-openwrt
           - fork
       branch:
-        description: '源码分支（auto=按 source 自动匹配：lyq1996→refactor，crysister→master；也可手填覆盖）'
+        description: '源码分支（auto=按 source 自动匹配：crysister→master，lyq1996/fork→refactor；也可手填覆盖）'
         required: false
         default: 'auto'
       soc:
@@ -99,10 +99,11 @@ on:
 
 env:
   BUILD_ROOT: /workdir
-  # 默认走 lyq1996/rtl9617c-openwrt；crysister 为 ImmortalWrt 树；fork 指你自己的镜像
-  SOURCE: ${{ github.event.inputs.source || 'lyq1996/rtl9617c-openwrt' }}
-  REPO_URL: ${{ github.event.inputs.source == 'fork' && 'https://github.com/jsntit/rtl9617c-openwrt' || (github.event.inputs.source == 'crysister/rtl9617c-immortalwrt' && 'https://github.com/crysister/rtl9617c-immortalwrt' || 'https://github.com/lyq1996/rtl9617c-openwrt') }}
-  REPO_BRANCH: ${{ (github.event.inputs.branch && github.event.inputs.branch != 'auto') && github.event.inputs.branch || (github.event.inputs.source == 'crysister/rtl9617c-immortalwrt' && 'master' || 'refactor') }}
+  # 默认走 crysister/rtl9617c-immortalwrt（ImmortalWrt 树，feeds 自带 KMS/vlmcsd）；
+  # lyq1996 为原 OpenWrt 树（无 KMS）；fork 指你自己的镜像
+  SOURCE: ${{ github.event.inputs.source || 'crysister/rtl9617c-immortalwrt' }}
+  REPO_URL: ${{ github.event.inputs.source == 'fork' && 'https://github.com/jsntit/rtl9617c-openwrt' || (github.event.inputs.source == 'lyq1996/rtl9617c-openwrt' && 'https://github.com/lyq1996/rtl9617c-openwrt' || 'https://github.com/crysister/rtl9617c-immortalwrt') }}
+  REPO_BRANCH: ${{ (github.event.inputs.branch && github.event.inputs.branch != 'auto') && github.event.inputs.branch || ((github.event.inputs.source == 'lyq1996/rtl9617c-openwrt' || github.event.inputs.source == 'fork') && 'refactor' || 'master') }}
 
   FEEDS_CONF: ''
   CONFIG_FILE: .config
@@ -257,6 +258,13 @@ jobs:
             sym="${line%%=*}"
             grep -q "^${sym}=" openwrt/.config || echo "$line" >> openwrt/.config
           done < configs/release.config
+        fi
+
+        # KMS（vlmcsd + luci-app-vlmcsd）只在 crysister/immortalwrt 的
+        # immortalwrt feeds 里存在；其它源码不追加，避免 defconfig 静默剔除。
+        if [ "${SOURCE}" = "crysister/rtl9617c-immortalwrt" ] && [ -e configs/kms-immortalwrt.config ]; then
+          echo "--- 叠加 configs/kms-immortalwrt.config（KMS / vlmcsd） ---"
+          cat configs/kms-immortalwrt.config >> openwrt/.config
         fi
 
         [ -e files ] && mv files openwrt/files
@@ -440,7 +448,8 @@ jobs:
     # 校验关键包
     #
     # 清单**按分支维护**，在 .github/required-packages.txt：
-    #   每行一个包名；`!name` 表示必须**不**启用；# 开头为注释。
+    #   每行一个包名；`!name` 表示必须**不**启用；# 开头为注释；
+    #   `@immortalwrt:name` 表示只在 crysister/immortalwrt 源校验。
     #
     # 为什么不在 workflow 里硬编码：本文件三分支共用，但插件组合不同
     #   main          → 只有 luci-app-airoha-npu
@@ -473,6 +482,13 @@ jobs:
             continue
           fi
           case "$p" in
+            @immortalwrt:*)
+              # 仅在 crysister/immortalwrt 源校验；其它源跳过（包不存在）
+              if [ "${SOURCE}" != "crysister/rtl9617c-immortalwrt" ]; then
+                continue
+              fi
+              p="${p#@immortalwrt:}"
+              ;;
             \!*)
               q="${p#!}"
               if grep -q "^CONFIG_PACKAGE_${q}=y" .config; then

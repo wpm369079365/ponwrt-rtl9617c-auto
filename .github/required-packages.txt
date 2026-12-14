@@ -187,10 +187,14 @@ luci-app-rtl9617c-status-temp
 
 # ---------------------------------------------------------------
 # OpenClash 替换 honk（用户指定；包由 diy-part1.sh ADD_OPENCLASH=true 注入）
-# 配套：DDNS / OpenList。KMS(vlmcsd) 不在官方 feeds，目标上游未提供，故不启用。
+# 配套：DDNS / OpenList。
+# KMS(vlmcsd) 仅在 crysister/immortalwrt 源由 immortalwrt feeds 提供，
+# 用 @immortalwrt: 前缀标记，只在切到该源时校验。
 # ---------------------------------------------------------------
 luci-app-openclash
 luci-app-ddns
 ddns-scripts
 luci-app-openlist
 openlist
+@immortalwrt:vlmcsd
+@immortalwrt:luci-app-vlmcsd
