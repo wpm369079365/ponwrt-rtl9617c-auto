@@ -66,9 +66,12 @@ luci-i18n-package-manager-zh-cn
 luci-compat
 luci-lua-runtime
 ucode-mod-lua
-!dnsmasq-full
-!dnsmasq_full_ipset
-dnsmasq
+# dnsmasq：lyq1996/OpenWrt 默认包是普通 dnsmasq；crysister/ImmortalWrt 默认包是 dnsmasq-full
+@openwrt:!dnsmasq-full
+@openwrt:!dnsmasq_full_ipset
+@openwrt:dnsmasq
+@immortalwrt:dnsmasq-full
+@immortalwrt:!dnsmasq
 ip-full
 luci-i18n-frpc-zh-cn
 luci-i18n-zerotier-zh-cn
