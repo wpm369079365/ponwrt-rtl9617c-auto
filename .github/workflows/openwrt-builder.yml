@@ -500,8 +500,9 @@ jobs:
           # 去前缀后再判定「必须启用」还是「必须不启用」
           neg=0
           case "$p" in
-            \!) neg=1; q="${p#!}" ;;
-            *)  q="$p" ;;
+            \!)       neg=1; q="${p#!}" ;;
+            \!*)      neg=1; q="${p#!}" ;;
+            *)        q="$p" ;;
           esac
           if [ "$neg" = "1" ]; then
             if grep -q "^CONFIG_PACKAGE_${q}=y" .config; then
