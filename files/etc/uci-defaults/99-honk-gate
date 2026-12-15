@@ -1,0 +1,28 @@
+#!/bin/sh
+# TYFZA1 honk 变体：开启硬件流卸载 + 注册 honk/PPE 精确门控 include
+# 参考 AN7581 的 99-custom-settings 1.1 节。
+
+# 只跑一次
+[ -f /etc/config/honk ] || exit 0
+
+uci -q batch <<'UCIEOF'
+set firewall.@defaults[0].flow_offloading='1'
+set firewall.@defaults[0].flow_offloading_hw='1'
+set firewall.@defaults[0].fullcone='0'
+set firewall.honk_ppe_gate=include
+set firewall.honk_ppe_gate.type='script'
+set firewall.honk_ppe_gate.path='/usr/libexec/honk-ppe-gate.sh'
+set firewall.honk_ppe_gate.fw4_compatible='1'
+set firewall.honk_ppe_gate.enabled='1'
+commit firewall
+UCIEOF
+
+chmod +x /usr/libexec/honk-ppe-gate.sh 2>/dev/null || true
+
+# honk 使用内嵌 UI（full 核心自带），config.dae 在包里已设为 embedded
+# 若上游默认仍是外置路径，就地修正为 embedded（full 变体必须的配对）
+if [ -f /etc/honk/config.dae ]; then
+	sed -i "s|ui:[[:space:]]*'/etc/honk/data/doona-lite'|ui: 'embedded'|" /etc/honk/config.dae 2>/dev/null || true
+fi
+
+exit 0
