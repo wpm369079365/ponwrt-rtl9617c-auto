@@ -189,15 +189,6 @@ rtl9617c-iptv-msd
 luci-app-rtl9617c-status-temp
 
 # ---------------------------------------------------------------
-# OpenClash 替换 honk（用户指定；包由 diy-part1.sh ADD_OPENCLASH=true 注入）
-# 配套：DDNS / OpenList。
-# KMS(vlmcsd) 仅在 crysister/immortalwrt 源由 immortalwrt feeds 提供，
-# 用 @immortalwrt: 前缀标记，只在切到该源时校验。
+# 插件变体（OpenClash / honk）由 config_file + diy-part1.sh 决定，
+# 不放在通用必选清单里；两个变体各自由 diy-part1.sh 做存在性校验。
 # ---------------------------------------------------------------
-luci-app-openclash
-luci-app-ddns
-ddns-scripts
-luci-app-openlist
-openlist
-@immortalwrt:vlmcsd
-@immortalwrt:luci-app-vlmcsd
