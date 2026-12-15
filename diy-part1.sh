@@ -156,9 +156,28 @@ ADD_HOMEPROXY=true      # luci-app-homeproxy（若上游 feeds 已用 immortalwr
 ADD_ZEROTIER_LUCI=true  # luci-app-zerotier（若上游 feeds 已用 immortalwrt/luci 则自动跳过防撞车）
 
 ADD_PASSWALL2=false     # luci-app-passwall2
-ADD_OPENCLASH=true      # luci-app-openclash（用户要求：honk → openclash；依赖 Ruby/Rust，编译较慢）
 ADD_MOSDNS=false        # luci-app-mosdns
 ADD_LUCKY=false         # luci-app-lucky（DDNS + socat）
+
+# 变体由 workflow 的 config_file 决定：configs/honk.config -> honk，其余 -> openclash（默认）
+case "${CONFIG_NAME:-auto}" in
+  *honk*) HONK_VARIANT=1 ;;
+  *)      HONK_VARIANT=0 ;;
+esac
+if [ "$HONK_VARIANT" = "1" ]; then
+  ADD_OPENCLASH=false
+  echo "✅ 变体=honk：跳过 OpenClash，注入 honk 框架 + PPE 直连门控"
+  BUILDER_ROOT="${GITHUB_WORKSPACE:-$PWD}"
+  if [ ! -x "$BUILDER_ROOT/scripts/inject-honk.sh" ]; then
+    echo "::error::缺少 $BUILDER_ROOT/scripts/inject-honk.sh"
+    exit 1
+  fi
+  chmod +x "$BUILDER_ROOT/scripts/inject-honk.sh"
+  bash "$BUILDER_ROOT/scripts/inject-honk.sh" "$PWD" "$BUILDER_ROOT"
+else
+  ADD_OPENCLASH=true
+  echo "✅ 变体=openclash：按原配置注入 OpenClash"
+fi
 
 USES_IMMORTAL_LUCI=false
 if [ -f feeds.conf.default ] && grep -qi 'immortalwrt/luci' feeds.conf.default; then
