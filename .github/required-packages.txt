@@ -51,11 +51,9 @@ kmod-wireguard
 kmod-tcp-bbr
 ip-full
 
-# dnsmasq 按源
-@openwrt:dnsmasq
-@openwrt:!dnsmasq-full
-@immortalwrt:dnsmasq-full
-@immortalwrt:!dnsmasq
+# DNS/DHCP：由源码默认包提供（当前 crysister 树选中普通 dnsmasq），
+# 不纳入强校验——ImmortalWrt/OpenWrt 两树 dnsmasq choice 互斥，
+# 硬写任一侧都会让另一侧 defconfig 校验误报。homeproxy 不依赖 dnsmasq-full。
 
 # FTTR（原生）
 openwrt-fttr
