@@ -113,76 +113,48 @@ else
 fi
 
 # ---------------------------------------------------------
-# IPK/APK 安装器 feed（dhxdltx/IPK-installer）
-# 顶层就是标准 OpenWrt 包目录，直接 src-git 接入即可；feed 名只能用 \w，
-# 用下划线不用连字符，否则 scripts/feeds 解析 feeds.conf.default 会报语法错。
-# 三个包：luci-app-pkg-installer -> pkg-installer -> pkg-installer-apk。
+# 插件开关（2026-12-16 精简：仅 homeproxy / KMS / openlist / ddns）
+#   KMS(vlmcsd)、openlist、ddns、homeproxy 均由 immortalwrt feeds 提供，
+#   只需在 .config 里 =y，无需在此 clone。honk / openclash / gecoosac /
+#   zerotier / filebrowser / pkg-installer / squishybird 全部关闭。
 # ---------------------------------------------------------
-if ! grep -q 'src-git ipk_installer ' feeds.conf.default; then
-  echo "src-git ipk_installer https://github.com/dhxdltx/IPK-installer.git" >> feeds.conf.default
-  echo "✅ 已追加 IPK 安装器 feed: ipk_installer"
-fi
+ADD_GECOOSAC=false       # 集客 AC（不需要）
+ADD_HOMEPROXY=true       # 由 immortalwrt/luci feed 自带；非 immortal 源时才 clone
+ADD_ZEROTIER_LUCI=false  # 不需要
+ADD_OPENCLASH=false      # 用户不需要 OpenClash（已有 homeproxy）
+ADD_PASSWALL2=false
+ADD_MOSDNS=false
+ADD_LUCKY=false
 
-# ---------------------------------------------------------
-# Squishy Bird 游戏 feed（dhxdltx/luci-app-squishybird）
-# 顶层不是标准 feed 布局（仓库根有 tools/，包在 luci-app-squishybird/ 子目录），
-# 所以用 src-link。★ 必须指向仓库根，不能直接指向包目录：
-#   scripts/feeds 的 scan.mk 用 sed 's#/Makefile:.*##' 剥离包名，
-#   若 Makefile 直接位于 feed 根下，剥离后残留 "Makefile:..." 畸形串，
-#   导致 feeds/squishybird.index 生成失败（index missing），包不会被 install。
-#   Makefile 放在子目录（feeds/squishybird/luci-app-squishybird/Makefile）才能正确索引。
-# feed 名只能用 \w，下划线避免 scripts/feeds 解析 feeds.conf.default 报语法错。
-# ---------------------------------------------------------
-SQUISHY_FEED="${GITHUB_WORKSPACE:-$PWD}/squishybird-feed"
-if ! clone https://github.com/dhxdltx/luci-app-squishybird.git "$SQUISHY_FEED" main; then
-  echo "::error::luci-app-squishybird 源码拉取失败"
-  exit 1
-fi
-if [ -f "$SQUISHY_FEED/luci-app-squishybird/Makefile" ]; then
-  if ! grep -q 'src-link squishybird ' feeds.conf.default; then
-    echo "src-link squishybird $SQUISHY_FEED" >> feeds.conf.default
-    echo "✅ 已追加 Squishy Bird feed: squishybird"
-  fi
-else
-  echo "::error::$SQUISHY_FEED/luci-app-squishybird/Makefile 不存在"
-  exit 1
-fi
-
-# ---------------------------------------------------------
-# 插件开关
-# ---------------------------------------------------------
-ADD_GECOOSAC=true       # gecoosac + luci-app-gecoosac：集客 AC 控制器（JS 增强版）
-ADD_HOMEPROXY=true      # luci-app-homeproxy（若上游 feeds 已用 immortalwrt/luci 则自动跳过防撞车）
-ADD_ZEROTIER_LUCI=true  # luci-app-zerotier（若上游 feeds 已用 immortalwrt/luci 则自动跳过防撞车）
-
-ADD_PASSWALL2=false     # luci-app-passwall2
-ADD_MOSDNS=false        # luci-app-mosdns
-ADD_LUCKY=false         # luci-app-lucky（DDNS + socat）
-
-# 变体由 workflow 的 config_file 决定：configs/honk.config -> honk，其余 -> openclash（默认）
-case "${CONFIG_NAME:-auto}" in
-  *honk*) HONK_VARIANT=1 ;;
-  *)      HONK_VARIANT=0 ;;
-esac
-if [ "$HONK_VARIANT" = "1" ]; then
-  ADD_OPENCLASH=false
-  echo "✅ 变体=honk：跳过 OpenClash，注入 honk 框架 + PPE 直连门控"
-  BUILDER_ROOT="${GITHUB_WORKSPACE:-$PWD}"
-  if [ ! -x "$BUILDER_ROOT/scripts/inject-honk.sh" ]; then
-    echo "::error::缺少 $BUILDER_ROOT/scripts/inject-honk.sh"
-    exit 1
-  fi
-  chmod +x "$BUILDER_ROOT/scripts/inject-honk.sh"
-  bash "$BUILDER_ROOT/scripts/inject-honk.sh" "$PWD" "$BUILDER_ROOT"
-else
-  ADD_OPENCLASH=true
-  echo "✅ 变体=openclash：按原配置注入 OpenClash"
-fi
+echo "✅ 精简变体：仅 homeproxy / KMS / openlist / ddns + 光猫原生功能 + MaoFan 主题"
 
 USES_IMMORTAL_LUCI=false
 if [ -f feeds.conf.default ] && grep -qi 'immortalwrt/luci' feeds.conf.default; then
   USES_IMMORTAL_LUCI=true
   echo "ℹ️ 检测到上游 feeds 使用 immortalwrt/luci（自带 homeproxy / zerotier LuCI）"
+fi
+
+# ---------------------------------------------------------
+# MaoFan 主题 + 家庭网络仪表盘（huladabang/luci-theme-maofan）
+# packages/ 下 4 个标准 OpenWrt 包：luci-theme-maofan / luci-app-maofan /
+# maofan-data / maofan-stun。Makefile 用 $(TOPDIR)/rules.mk，直接放 package/custom。
+# ---------------------------------------------------------
+MAOFAN_TMP="${GITHUB_WORKSPACE:-$PWD}/maofan-theme-src"
+if clone https://github.com/huladabang/luci-theme-maofan.git "$MAOFAN_TMP" main; then
+  for mpkg in luci-theme-maofan luci-app-maofan maofan-data maofan-stun; do
+    rm -rf "$PKG_DIR/$mpkg"
+    if [ -d "$MAOFAN_TMP/packages/$mpkg" ] && [ -f "$MAOFAN_TMP/packages/$mpkg/Makefile" ]; then
+      cp -r "$MAOFAN_TMP/packages/$mpkg" "$PKG_DIR/$mpkg"
+      echo "✅ 已注入 MaoFan 包: $mpkg"
+    else
+      echo "::error::MaoFan 包缺失或结构变化: $mpkg"
+      exit 1
+    fi
+  done
+  rm -rf "$MAOFAN_TMP/.git"
+else
+  echo "::error::MaoFan 主题源码拉取失败"
+  exit 1
 fi
 
 # ---------------------------------------------------------
