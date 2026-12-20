@@ -1,9 +1,0 @@
-#!/bin/sh
-# 首次开机将 LuCI 默认主题切到 MaoFan（30-luci-theme-maofan 只注册不激活）。
-# 编号 99 保证在 luci-base / maofan 自身的 uci-defaults 之后执行。
-[ -e /etc/config/luci ] || exit 0
-uci -q set luci.themes.Maofan=/luci-static/maofan
-uci -q set luci.main.mediaurlbase=/luci-static/maofan
-uci commit luci
-rm -f /tmp/luci-indexcache.* 2>/dev/null
-exit 0

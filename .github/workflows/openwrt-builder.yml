@@ -1,8 +1,9 @@
 #
-# 基于 P3TERX/Actions-OpenWrt 模板改造，默认源码 crysister/rtl9617c-immortalwrt（Realtek RTL9617C Taurus PON / ImmortalWrt）
-#
-# File: .github/workflows/openwrt-builder.yml
-# Description: Build RTL9617C OpenWrt (Realtek Taurus 10G-PON) using GitHub Actions
+# 上游 crysister/rtl9617c-immortalwrt 的 GitHub Actions 编译流水线（独立构建仓库适配版）。
+# 插件组合与上游保持一致；仅保留本仓库必需的结构适配：
+#   - 先 clone 上游源码（上游原版直接在源码仓库内运行，不需要 clone）
+#   - 默认机型 tianyi_tyfza1_4ge_asic（用户设备为 ASIC 版）
+#   - 修复 Release 清理步骤误删刚发布 tag 的问题
 #
 # This is free software, licensed under the MIT License.
 #
@@ -14,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       source:
-        description: '编译源码仓库（默认 crysister/immortalwrt，带 KMS/vlmcsd）'
+        description: '编译源码仓库（默认上游 crysister/rtl9617c-immortalwrt）'
         required: true
         default: 'crysister/rtl9617c-immortalwrt'
         type: choice
@@ -36,13 +37,14 @@ on:
       profile:
         description: '机型（常用机型直接选；all=全部机型）'
         required: true
-        default: 'tianyi_tyfza1_4ge'
+        default: 'tianyi_tyfza1_4ge_asic'
         type: choice
         options:
-          # ---- rtl9617c（lyq1996 / crysister 两源码都支持）----
+          # ---- rtl9617c ----
           - youhua_pt1500_h10_2p5g
           - youhua_pt1500_h01_2p5g
           - youhua_pt1570_h10_cu_2p5g
+          - youhua_pt1570_h10_ct_2p5g
           - tianyi_tyfza1_2p5g
           - tianyi_tyfca1_2p5g
           - youhua_pt1570_r10_4ge
@@ -79,19 +81,17 @@ on:
 # =========================================================
 # 机型表（与上面 profile 下拉的 options 一一对应，改机型时两处一起改）
 #
-#   rtl9617c/generic —— lyq1996 / crysister 两源码都支持（9 个）:
-#     youhua_pt1500_h10_2p5g   （友华 PT1500-H10 2.5G，含原生 FXS 电话口）
-#     youhua_pt1500_h01_2p5g   （友华 PT1500-H01 2.5G，无电话口）
-#     youhua_pt1570_h10_cu_2p5g（友华 PT1570-H10-CU 2.5G，Wi-Fi 6 + WFO）
-#     tianyi_tyfza1_2p5g       （天邑 TYFZA1 2.5G FPGA，Wi-Fi 6 + WFO + FXS）
-#     tianyi_tyfca1_2p5g       （天邑 TYFCA1 2.5G GPON ONT / RTL9607DM，新机型）
-#     youhua_pt1570_r10_4ge    （友华 PT1570-R10 4GE，Wi-Fi 6 + WFO）
-#     tianyi_tyfza1_4ge        （天邑 TYFZA1 4GE FPGA 版）
-#     tianyi_tyfza1_2p5g_asic  （天邑 TYFZA1 2.5G ASIC / UMM1001M 版）
-#     tianyi_tyfza1_4ge_asic   （天邑 TYFZA1 4GE ASIC / UMM1001M 版）
-#
-#   说明：2026-12 上游两边机型表已对齐。旧版只有 crysister/immortalwrt 提供的
-#   4GE / ASIC 三个机型，lyq1996/refactor 已在 12-06 补齐，故不再区分源码限制。
+#   rtl9617c/generic（10 个）:
+#     youhua_pt1500_h10_2p5g    （友华 PT1500-H10 2.5G，含原生 FXS 电话口）
+#     youhua_pt1500_h01_2p5g    （友华 PT1500-H01 2.5G，无电话口）
+#     youhua_pt1570_h10_cu_2p5g （友华 PT1570-H10-CU 2.5G，Wi-Fi 6 + WFO + FXS）
+#     youhua_pt1570_h10_ct_2p5g （友华 PT1570-H10-CT 2.5G，Wi-Fi 6 + WFO + FXS）
+#     tianyi_tyfza1_2p5g        （天邑 TYFZA1 2.5G FPGA，Wi-Fi 6 + WFO + FXS + FTTR）
+#     tianyi_tyfca1_2p5g        （天邑 TYFCA1 2.5G GPON ONT / RTL9607DM，Wi-Fi 6）
+#     youhua_pt1570_r10_4ge     （友华 PT1570-R10 4GE，Wi-Fi 6 + WFO）
+#     tianyi_tyfza1_4ge         （天邑 TYFZA1 4GE FPGA 版，Wi-Fi 6 + WFO + FXS + FTTR）
+#     tianyi_tyfza1_2p5g_asic   （天邑 TYFZA1 2.5G ASIC / UMM1001M 版，Wi-Fi 6 + WFO + FXS + FTTR）
+#     tianyi_tyfza1_4ge_asic    （天邑 TYFZA1 4GE ASIC / UMM1001M 版，Wi-Fi 6 + WFO + FXS + FTTR）
 #
 # ⚠ 上游新增机型时，这里、profile.options 和下面的 ALLOWED 都要补，
 #   否则下拉里选不到 / 校验会被拒。
@@ -99,8 +99,8 @@ on:
 
 env:
   BUILD_ROOT: /workdir
-  # 默认走 crysister/rtl9617c-immortalwrt（ImmortalWrt 树，feeds 自带 KMS/vlmcsd）；
-  # lyq1996 为原 OpenWrt 树（无 KMS）；fork 指你自己的镜像
+  # 默认走上游 crysister/rtl9617c-immortalwrt；
+  # lyq1996 为原 OpenWrt 树；fork 指你自己的镜像
   SOURCE: ${{ github.event.inputs.source || 'crysister/rtl9617c-immortalwrt' }}
   REPO_URL: ${{ github.event.inputs.source == 'fork' && 'https://github.com/jsntit/rtl9617c-openwrt' || (github.event.inputs.source == 'lyq1996/rtl9617c-openwrt' && 'https://github.com/lyq1996/rtl9617c-openwrt' || 'https://github.com/crysister/rtl9617c-immortalwrt') }}
   REPO_BRANCH: ${{ (github.event.inputs.branch && github.event.inputs.branch != 'auto') && github.event.inputs.branch || ((github.event.inputs.source == 'lyq1996/rtl9617c-openwrt' || github.event.inputs.source == 'fork') && 'refactor' || 'master') }}
@@ -112,7 +112,7 @@ env:
 
   SOC: ${{ github.event.inputs.soc || 'rtl9617c' }}
   # 机型：下拉选择优先，profile_custom 填了则覆盖（用于 all 之外的临时机型）
-  PROFILE: ${{ github.event.inputs.profile_custom || github.event.inputs.profile || 'tianyi_tyfza1_4ge' }}
+  PROFILE: ${{ github.event.inputs.profile_custom || github.event.inputs.profile || 'tianyi_tyfza1_4ge_asic' }}
   CONFIG_NAME: ${{ github.event.inputs.config_file || 'auto' }}
 
   UPLOAD_BIN_DIR: false
@@ -143,7 +143,7 @@ jobs:
     - name: 环境自检
       run: |
         echo "=========================================="
-        echo "RTL9617C OpenWrt 构建参数"
+        echo "RTL9617C ImmortalWrt 构建参数"
         echo "=========================================="
         echo "Source    : ${SOURCE} (${REPO_URL})"
         echo "Branch    : ${REPO_BRANCH}"
@@ -154,7 +154,7 @@ jobs:
         echo "=========================================="
         # 机型必须属于所选 SoC，否则后面 defconfig 会静默剔除 TARGET_DEVICE
         case "${SOC}" in
-          rtl9617c) ALLOWED="youhua_pt1500_h10_2p5g youhua_pt1500_h01_2p5g youhua_pt1570_h10_cu_2p5g tianyi_tyfza1_2p5g tianyi_tyfca1_2p5g youhua_pt1570_r10_4ge tianyi_tyfza1_4ge tianyi_tyfza1_2p5g_asic tianyi_tyfza1_4ge_asic all" ;;
+          rtl9617c) ALLOWED="youhua_pt1500_h10_2p5g youhua_pt1500_h01_2p5g youhua_pt1570_h10_cu_2p5g youhua_pt1570_h10_ct_2p5g tianyi_tyfza1_2p5g tianyi_tyfca1_2p5g youhua_pt1570_r10_4ge tianyi_tyfza1_4ge tianyi_tyfza1_2p5g_asic tianyi_tyfza1_4ge_asic all" ;;
           *) echo "::error::未知 SoC: ${SOC}（只支持 rtl9617c）"; exit 1 ;;
         esac
         ok=0
@@ -260,14 +260,6 @@ jobs:
           done < configs/release.config
         fi
 
-        # KMS（vlmcsd + luci-app-vlmcsd）只在 crysister/immortalwrt 的
-        # immortalwrt feeds 里存在；其它源码不追加，避免 defconfig 静默剔除。
-        if [ "${SOURCE}" = "crysister/rtl9617c-immortalwrt" ] && [ -e configs/kms-immortalwrt.config ]; then
-          echo "--- 叠加 configs/kms-immortalwrt.config（KMS / vlmcsd） ---"
-          cat configs/kms-immortalwrt.config >> openwrt/.config
-        fi
-
-        [ -e files ] && mv files openwrt/files
         chmod +x "$DIY_P2_SH"
         cd openwrt
         "$GITHUB_WORKSPACE/$DIY_P2_SH"
@@ -448,14 +440,12 @@ jobs:
     # 校验关键包
     #
     # 清单**按分支维护**，在 .github/required-packages.txt：
-    #   每行一个包名；`!name` 表示必须**不**启用；# 开头为注释；
-    #   `@immortalwrt:name` 表示只在 crysister/immortalwrt 源校验；
-    #   `@openwrt:name` 表示只在 lyq1996/fork 源校验。前缀可与 ! 叠加。
+    #   每行一个包名；`!name` 表示必须**不**启用；# 开头为注释。
     #
     # 为什么不在 workflow 里硬编码：本文件三分支共用，但插件组合不同
     #   main          → 只有 luci-app-airoha-npu
-    #   for-zhangbin  → frpc / zerotier / homeproxy / gecoosac
-    #   for-maym      → homeproxy / tailscale(whzhni1) / curl
+    #   for-zhangbin  → frpc / zerotier
+    #   for-maym      → tailscale(whzhni1) / curl
     # 硬编码只能对某一个分支成立。2026-11-09 的 run 42582299806 就是惨案：
     # for-zhangbin 被要求提供它根本没有的 luci-app-tailscale / curl / libcurl，
     # 6 分钟就死在 defconfig 之后。
@@ -482,40 +472,22 @@ jobs:
           if [ -z "$p" ]; then
             continue
           fi
-          # 源码作用域：immortalwrt 只在 crysister 树校验，openwrt 只在 lyq1996/fork 校验
           case "$p" in
-            @immortalwrt:*)
-              if [ "${SOURCE}" != "crysister/rtl9617c-immortalwrt" ]; then
-                continue
+            \!*)
+              q="${p#!}"
+              if grep -q "^CONFIG_PACKAGE_${q}=y" .config; then
+                echo "::error::${q} 不应启用（清单里带 ! 前缀）"
+                BAD="$BAD $q"
               fi
-              p="${p#@immortalwrt:}"
               ;;
-            @openwrt:*)
-              if [ "${SOURCE}" = "crysister/rtl9617c-immortalwrt" ]; then
-                continue
+            *)
+              if grep -q "^CONFIG_PACKAGE_${p}=y" .config; then
+                OK="$OK $p"
+              else
+                MISS="$MISS $p"
               fi
-              p="${p#@openwrt:}"
               ;;
           esac
-          # 去前缀后再判定「必须启用」还是「必须不启用」
-          neg=0
-          case "$p" in
-            \!)       neg=1; q="${p#!}" ;;
-            \!*)      neg=1; q="${p#!}" ;;
-            *)        q="$p" ;;
-          esac
-          if [ "$neg" = "1" ]; then
-            if grep -q "^CONFIG_PACKAGE_${q}=y" .config; then
-              echo "::error::${q} 不应启用（清单里带 ! 前缀）"
-              BAD="$BAD $q"
-            fi
-          else
-            if grep -q "^CONFIG_PACKAGE_${q}=y" .config; then
-              OK="$OK $q"
-            else
-              MISS="$MISS $q"
-            fi
-          fi
         done < "$CLEAN"
         rm -f "$CLEAN"
 
@@ -849,7 +821,7 @@ jobs:
       run: |
         echo "release_tag=rtl9617c-$(date +"%Y.%m.%d-%H%M")" >> "$GITHUB_OUTPUT"
         {
-          echo "RTL9617C OpenWrt ${SOC} / ${PROFILE}"
+          echo "RTL9617C ImmortalWrt ${SOC} / ${PROFILE}"
           echo ""
           echo "- 源码: ${SOURCE}@${REPO_BRANCH}"
           echo "- SoC: \`${SOC}\`"
@@ -884,13 +856,14 @@ jobs:
       if: env.UPLOAD_RELEASE == 'true' && !cancelled()
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        NEW_TAG: ${{ steps.tag.outputs.release_tag }}
       run: |
         echo "现有 release："
         gh release list --limit 100
-        # 落文件再 while read：管道会进子 shell；且 `[ -z "$x" ] && continue`
-        # 在 bash -e 下整条返回 1 会直接杀脚本，必须写成 if。
+        # 本次刚发布的 tag 必须排除，避免清理步骤把新包自己删掉（2026-12-18 踩过）。
+        # 排除新 tag 后只保留最近 2 个旧 release，加上本次共 3 个。
         gh release list --limit 100 --json tagName,createdAt \
-          --jq 'sort_by(.createdAt) | reverse | .[3:] | .[].tagName' > /tmp/old-tags.txt
+          --jq --arg keep "$NEW_TAG" 'sort_by(.createdAt) | reverse | map(select(.tagName != $keep)) | .[2:] | .[].tagName' > /tmp/old-tags.txt
         while IFS= read -r tag; do
           if [ -z "$tag" ]; then
             continue

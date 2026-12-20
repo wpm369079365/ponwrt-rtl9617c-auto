@@ -55,27 +55,6 @@ else
   echo "::warning::files/www/iptv.m3u8 不存在，固件将不含 IPTV 列表"
 fi
 
-# ---------------------------------------------------------
-# 3. 修复 pinned packages feed 里 rust 包 bootstrap 下载 LLVM 404
-#    rtl9617c-pon-control（Rust OMCI）依赖 OpenWrt 的 rust 工具链。
-#    packages feed 锁定在 7a34fbb，其中 lang/rust/Makefile 写死
-#      HOST_CONFIGURE_ARGS += --set=llvm.download-ci-llvm=true
-#    rust 1.96.1 会从 ci-artifacts.rust-lang.org 拉对应 commit 的预编译
-#    LLVM（rust-dev-1.96.1-x86_64-unknown-linux-gnu.tar.xz），该产物已被
-#    清理（实测 HTTP 404），bootstrap 直接失败 → 整个 make 挂掉。
-#    上游 packages 主线已改为 false（从源码构建 LLVM，不依赖会过期的 CI 产物）。
-#    diy-part2.sh 在 Install feeds 之后运行，Makefile 已就位，这里直接改开关。
-# ---------------------------------------------------------
-RUST_MK="feeds/packages/lang/rust/Makefile"
-if [ -f "$RUST_MK" ] && grep -q 'llvm.download-ci-llvm=true' "$RUST_MK"; then
-  sed -i 's/llvm\.download-ci-llvm=true/llvm.download-ci-llvm=false/' "$RUST_MK"
-  echo "✅ rust: download-ci-llvm true -> false（改为源码构建 LLVM，规避 CI 404）"
-elif [ -f "$RUST_MK" ]; then
-  echo "ℹ️ $RUST_MK 已是 download-ci-llvm=false 或不含该开关，跳过"
-else
-  echo "::warning::未找到 $RUST_MK，无法应用 rust bootstrap 修复"
-fi
-
 echo "=========================================="
 echo "diy-part2.sh 完成"
 echo "=========================================="
