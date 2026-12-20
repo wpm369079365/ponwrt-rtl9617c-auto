@@ -5,10 +5,12 @@
 # Description: RTL9617C OpenWrt DIY script part 1（在 feeds update 之前运行，cwd = openwrt 根目录）
 #
 # 本仓库（Actions-OpenWrt-RTL9617C）用途：
-#   把 crysister/rtl9617c-immortalwrt（默认 master 分支，也兼容 lyq1996/rtl9617c-openwrt refactor）编成固件，内置常用插件组合：
+#   把 lyq1996/rtl9617c-openwrt（默认 refactor 分支）编成固件，内置常用插件组合：
 #     - RTL9617C 全套原生 PON / PE / QoS-v2 / FXS / WFO（来自 feeds/rtl9617c）
 #     - luci-app-frpc + frpc（官方 luci / packages feed）
 #     - luci-app-zerotier（官方 OpenWrt luci 缺此包，从 immortalwrt/luci 稀疏拉取）+ zerotier（官方 packages feed）
+#     - luci-app-homeproxy（官方 OpenWrt luci 缺此包，从 immortalwrt/homeproxy 拉取）+ sing-box（官方 packages feed）
+#     - gecoosac + luci-app-gecoosac（laipeng668/luci-app-gecoosac）
 #
 
 set -o pipefail
@@ -24,143 +26,6 @@ IMG_MK="target/linux/rtl9617c/image/Makefile"
 if [ -f "$IMG_MK" ] && grep -qw 'conntrack-tools' "$IMG_MK"; then
   sed -i 's/\bconntrack-tools\b/conntrack/g' "$IMG_MK"
   echo "✅ 已修正 $IMG_MK 中的 conntrack-tools -> conntrack"
-fi
-
-# ---------------------------------------------------------
-# 按机型硬件能力注入功能包（无 WiFi / 无电话 / 无 FTTR 的机型不带对应包）
-#
-# 上游 image/Makefile 已用 DEVICE_PACKAGES 把 WiFi 限定在带无线的机型；
-# 这里把同样按硬件裁剪的 FXS 扩展包和 FTTR 包补进对应机型的 DEVICE_PACKAGES：
-#   - FXS：仅带电话口的机型，补 kmod-sound-core / H.248 / LuCI / 中文
-#   - FTTR：仅天邑 TYFZA1 四款（2.5G/4GE × FPGA/ASIC），补 openwrt-fttr + LuCI + 驱动
-# 无 WiFi / 无电话 / 无 FTTR 的机型不会从全局配置继承这些包。
-# 旧 fork（如 jsntit）没有汇总变量时跳过并发出 warning。
-# ---------------------------------------------------------
-if [ -f "$IMG_MK" ]; then
-  PYTHONIOENCODING=utf-8 python3 - "$IMG_MK" <<'PY'
-import re
-import sys
-
-path = sys.argv[1]
-s = open(path, encoding="utf-8").read()
-
-if "RTL9617C_FXS_PACKAGES :=" not in s:
-    print("::warning::源码 image/Makefile 没有 RTL9617C_FXS_PACKAGES，跳过按机型功能包注入")
-    sys.exit(2)
-
-FTTR_VAR = "RTL9617C_TYFZA1_FTTR_PACKAGES"
-
-if FTTR_VAR not in s:
-    m = re.search(
-        r"(?m)^RTL9617C_FXS_PACKAGES[ \t]*:=[ \t]*\\\n"
-        r"[ \t]*audio-support kmod-rtl9617c-fxs rtl9617c-fxs-tools[ \t]*$",
-        s,
-    )
-    if not m:
-        print("::error::RTL9617C_FXS_PACKAGES 定义与预期不符，无法注入机型功能包")
-        sys.exit(1)
-    replacement = (
-        "RTL9617C_FXS_PACKAGES := \\\n"
-        "\taudio-support kmod-sound-core kmod-rtl9617c-fxs rtl9617c-fxs-tools \\\n"
-        "\trtl9617c-fxs-h248 luci-app-rtl9617c-fxs luci-i18n-rtl9617c-fxs-zh-cn\n"
-        "\n"
-        "RTL9617C_TYFZA1_FTTR_PACKAGES := \\\n"
-        "\topenwrt-fttr luci-app-fttr kmod-tyfza1-cane-fpga\n"
-    )
-    s = s[:m.start()] + replacement + s[m.end():]
-
-FTTR_DEVICES = [
-    "tianyi_tyfza1_2p5g",
-    "tianyi_tyfza1_4ge",
-    "tianyi_tyfza1_2p5g_asic",
-    "tianyi_tyfza1_4ge_asic",
-]
-
-for dev in FTTR_DEVICES:
-    start = s.find(f"define Device/{dev}\n")
-    if start < 0:
-        print(f"::error::image/Makefile 缺少 Device/{dev} 定义")
-        sys.exit(1)
-    end = s.find("\nendef", start)
-    if end < 0:
-        print(f"::error::image/Makefile Device/{dev} 缺少 endef")
-        sys.exit(1)
-    block = s[start:end]
-    if FTTR_VAR in block:
-        continue
-    m = re.search(r"(?m)^[ \t]*DEVICE_PACKAGES[ \t]*:=[^\n]*", block)
-    if not m:
-        print(f"::error::image/Makefile Device/{dev} 缺少 DEVICE_PACKAGES")
-        sys.exit(1)
-    line = m.group(0).rstrip()
-    if line.endswith("\\"):
-        line = line[:-1].rstrip() + f" $({FTTR_VAR}) \\"
-    else:
-        line += f" $({FTTR_VAR})"
-    block = block[:m.start()] + line + block[m.end():]
-    s = s[:start] + block + s[end:]
-
-# 自检：功能包分组与机型硬件能力必须一一对应，防止上游改动机型表后悄悄串台
-CAPS = {
-    "FXS": (
-        "RTL9617C_FXS_PACKAGES",
-        {
-            "youhua_pt1500_h10_2p5g",
-            "youhua_pt1570_h10_cu_2p5g",
-            "youhua_pt1570_h10_ct_2p5g",
-            "tianyi_tyfza1_2p5g",
-            "tianyi_tyfza1_4ge",
-            "tianyi_tyfza1_2p5g_asic",
-            "tianyi_tyfza1_4ge_asic",
-        },
-    ),
-    "WIFI": (
-        "RTL9617C_WIFI_PACKAGES",
-        {
-            "youhua_pt1570_h10_cu_2p5g",
-            "youhua_pt1570_h10_ct_2p5g",
-            "tianyi_tyfza1_2p5g",
-            "tianyi_tyfza1_4ge",
-            "tianyi_tyfza1_2p5g_asic",
-            "tianyi_tyfza1_4ge_asic",
-            "tianyi_tyfca1_2p5g",
-            "youhua_pt1570_r10_4ge",
-        },
-    ),
-    "FTTR": (
-        FTTR_VAR,
-        set(FTTR_DEVICES),
-    ),
-}
-
-blocks = {}
-for m in re.finditer(r"(?ms)^define Device/([A-Za-z0-9_]+)\n(.*?)^endef", s):
-    blocks[m.group(1)] = m.group(2)
-if not blocks:
-    print("::error::image/Makefile 中没有解析到任何 Device 定义")
-    sys.exit(1)
-
-for label, (var, expected) in CAPS.items():
-    actual = {dev for dev, blk in blocks.items() if var in blk}
-    missing = expected - actual
-    extra = actual - expected
-    if missing or extra:
-        print(f"::error::image/Makefile {label} 机型分组与预期不符")
-        if missing:
-            print("::error::  缺少:", " ".join(sorted(missing)))
-        if extra:
-            print("::error::  多出:", " ".join(sorted(extra)))
-        sys.exit(1)
-
-open(path, "w", encoding="utf-8", newline="\n").write(s)
-print("✅ 已按机型注入 FXS/FTTR 功能包，并完成 WiFi/FXS/FTTR 机型分组自检")
-PY
-  rc=$?
-  if [ "$rc" -eq 2 ]; then
-    echo "⚠️  跳过按机型功能包注入（源码结构不同）"
-  elif [ "$rc" -ne 0 ]; then
-    exit 1
-  fi
 fi
 
 PKG_DIR="package/custom"
@@ -248,19 +113,69 @@ else
 fi
 
 # ---------------------------------------------------------
-# 插件开关
+# 插件开关（2026-12-16 精简：仅 homeproxy / KMS / openlist / ddns）
+#   KMS(vlmcsd)、openlist、ddns、homeproxy 均由 immortalwrt feeds 提供，
+#   只需在 .config 里 =y，无需在此 clone。honk / openclash / gecoosac /
+#   zerotier / filebrowser / pkg-installer / squishybird 全部关闭。
 # ---------------------------------------------------------
-ADD_ZEROTIER_LUCI=true  # luci-app-zerotier（若上游 feeds 已用 immortalwrt/luci 则自动跳过防撞车）
+ADD_GECOOSAC=false       # 集客 AC（不需要）
+ADD_HOMEPROXY=true       # 由 immortalwrt/luci feed 自带；非 immortal 源时才 clone
+ADD_ZEROTIER_LUCI=false  # 不需要
+ADD_OPENCLASH=false      # 用户不需要 OpenClash（已有 homeproxy）
+ADD_PASSWALL2=false
+ADD_MOSDNS=false
+ADD_LUCKY=false
 
-ADD_PASSWALL2=false     # luci-app-passwall2
-ADD_OPENCLASH=false     # luci-app-openclash ⚠ 依赖 Ruby/Rust，编译极慢
-ADD_MOSDNS=false        # luci-app-mosdns
-ADD_LUCKY=false         # luci-app-lucky（DDNS + socat）
+echo "✅ 精简变体：仅 homeproxy / KMS / openlist / ddns + 光猫原生功能 + MaoFan 主题"
 
 USES_IMMORTAL_LUCI=false
 if [ -f feeds.conf.default ] && grep -qi 'immortalwrt/luci' feeds.conf.default; then
   USES_IMMORTAL_LUCI=true
-  echo "ℹ️ 检测到上游 feeds 使用 immortalwrt/luci（自带 luci-app-zerotier）"
+  echo "ℹ️ 检测到上游 feeds 使用 immortalwrt/luci（自带 homeproxy / zerotier LuCI）"
+fi
+
+# ---------------------------------------------------------
+# MaoFan 主题 + 家庭网络仪表盘（huladabang/luci-theme-maofan）
+# packages/ 下 4 个标准 OpenWrt 包：luci-theme-maofan / luci-app-maofan /
+# maofan-data / maofan-stun。Makefile 用 $(TOPDIR)/rules.mk，直接放 package/custom。
+# ---------------------------------------------------------
+MAOFAN_TMP="${GITHUB_WORKSPACE:-$PWD}/maofan-theme-src"
+if clone https://github.com/huladabang/luci-theme-maofan.git "$MAOFAN_TMP" main; then
+  for mpkg in luci-theme-maofan luci-app-maofan maofan-data maofan-stun; do
+    rm -rf "$PKG_DIR/$mpkg"
+    if [ -d "$MAOFAN_TMP/packages/$mpkg" ] && [ -f "$MAOFAN_TMP/packages/$mpkg/Makefile" ]; then
+      cp -r "$MAOFAN_TMP/packages/$mpkg" "$PKG_DIR/$mpkg"
+      echo "✅ 已注入 MaoFan 包: $mpkg"
+    else
+      echo "::error::MaoFan 包缺失或结构变化: $mpkg"
+      exit 1
+    fi
+  done
+  rm -rf "$MAOFAN_TMP/.git"
+else
+  echo "::error::MaoFan 主题源码拉取失败"
+  exit 1
+fi
+
+# ---------------------------------------------------------
+# homeproxy（immortalwrt/homeproxy：UI + 守护进程，依赖 +sing-box）
+# Makefile 原生使用 include $(TOPDIR)/feeds/luci/luci.mk，可直接放 package/custom
+# ---------------------------------------------------------
+if [ "$ADD_HOMEPROXY" = "true" ]; then
+  if [ "$USES_IMMORTAL_LUCI" = "true" ]; then
+    echo "⏭️ 跳过 clone homeproxy（immortalwrt/luci feed 已自带，避免重名包冲突）"
+  else
+    if ! clone https://github.com/immortalwrt/homeproxy "$PKG_DIR/luci-app-homeproxy" master; then
+      echo "::error::luci-app-homeproxy 拉取失败，后续 defconfig 会静默剔除该包"
+      exit 1
+    fi
+    if [ ! -f "$PKG_DIR/luci-app-homeproxy/Makefile" ]; then
+      echo "::error::$PKG_DIR/luci-app-homeproxy/Makefile 不存在，包无法被索引"
+      exit 1
+    fi
+    rm -rf "$PKG_DIR/luci-app-homeproxy/.git"
+    echo "✅ 已就绪: luci-app-homeproxy"
+  fi
 fi
 
 # ---------------------------------------------------------
@@ -337,9 +252,50 @@ if [ "$ADD_LUCKY" = "true" ]; then
 fi
 
 # ---------------------------------------------------------
+# gecoosac（集客 AC 控制器，laipeng668 的 JS 增强版）
+# ---------------------------------------------------------
+if [ "$ADD_GECOOSAC" = "true" ]; then
+  GECO_TMP="$(mktemp -d)/gecoosac"
+  if clone https://github.com/laipeng668/luci-app-gecoosac "$GECO_TMP" main \
+     && [ -f "$GECO_TMP/gecoosac/Makefile" ] \
+     && [ -f "$GECO_TMP/luci-app-gecoosac/Makefile" ] \
+     && [ -f "$GECO_TMP/LICENSE" ]; then
+    rm -rf "$PKG_DIR/gecoosac" "$PKG_DIR/luci-app-gecoosac"
+    cp -r "$GECO_TMP/gecoosac" "$PKG_DIR/"
+    cp -r "$GECO_TMP/luci-app-gecoosac" "$PKG_DIR/"
+
+    cp -f "$GECO_TMP/LICENSE" "$PKG_DIR/gecoosac/LICENSE"
+    sed -i 's|\.\./LICENSE|$(CURDIR)/LICENSE|' "$PKG_DIR/gecoosac/Makefile"
+    if grep -q '\.\./LICENSE' "$PKG_DIR/gecoosac/Makefile"; then
+      echo "::error::gecoosac Makefile 里的 ../LICENSE 没替换成功，上游结构可能变了"
+      exit 1
+    fi
+
+    echo "   gecoosac 版本: $(grep -m1 '^PKG_VERSION' "$PKG_DIR/gecoosac/Makefile" 2>/dev/null)"
+  else
+    echo "::error::gecoosac 拉取失败或仓库结构变化（需要 gecoosac/ 与 luci-app-gecoosac/ 两个子目录）"
+    exit 1
+  fi
+  rm -rf "$GECO_TMP"
+fi
+
+# ---------------------------------------------------------
 # 校验：默认开启的插件必须拉到，否则 defconfig 会静默剔除
 # ---------------------------------------------------------
+if [ "$ADD_GECOOSAC" = "true" ]; then
+  for d in gecoosac luci-app-gecoosac; do
+    if [ ! -f "$PKG_DIR/$d/Makefile" ]; then
+      echo "::error::$d 未拉到，config 里的 =y 会被 defconfig 剔除"
+      exit 1
+    fi
+  done
+fi
+
 if [ "$USES_IMMORTAL_LUCI" != "true" ]; then
+  if [ "$ADD_HOMEPROXY" = "true" ] && [ ! -f "$PKG_DIR/luci-app-homeproxy/Makefile" ]; then
+    echo "::error::luci-app-homeproxy 未拉到"
+    exit 1
+  fi
   if [ "$ADD_ZEROTIER_LUCI" = "true" ] && [ ! -f "$PKG_DIR/luci-app-zerotier/Makefile" ]; then
     echo "::error::luci-app-zerotier 未拉到"
     exit 1
