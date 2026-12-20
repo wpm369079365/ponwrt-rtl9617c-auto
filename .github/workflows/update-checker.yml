@@ -24,11 +24,11 @@ on:
     # ⚠ schedule 只在默认分支（main）上的 workflow 文件生效。
     - cron: 0 */6 * * *
 
-# 最小权限：本工作流只做「读上游 + 读缓存」，不写仓库、不发 dispatch、
-# 不删运行记录，所以 contents: read 就够。
-# （上一版因为要发 repository_dispatch 才需要 contents: write，现已去掉。）
+# 发 repository_dispatch 需要 contents: write；查 openwrt-builder 的运行状态
+# 需要 actions: read。其余权限一律不开放。
 permissions:
-  contents: read
+  contents: write
+  actions: read
 
 jobs:
   check:
@@ -59,24 +59,39 @@ jobs:
         path: .commitHash
         key: commitHash_${{ steps.getHash.outputs.commitHash }}
 
-    # ⚠ 这里刻意「不」发 repository_dispatch。
-    #
-    # 原因：repository_dispatch 只能触发默认分支（main）上的 workflow，API 没有
-    # 指定 ref 的选项。而本仓库的三条分支是：
-    #   main          = 纯上游镜像 + 无插件（纯净基线）
-    #   for-zhangbin  = frpc + zerotier + homeproxy + gecoosac
-    #   for-maym      = homeproxy + tailscale-community
-    # 自动构建只可能打到 main，产出的是不带插件的固件，对你没实际用处；
-    # 反而每次上游更新都白烧一次 Actions 时长（main 一编就是 1 小时起）。
-    #
-    # 所以这里改成：检测到新提交 → 写 Summary + 打一条 ⚠️ warning 注解，
-    # 由人工去 Actions 页面手动挑分支触发 PonWrt Builder。
+    # 仓库已收敛为单分支 main + 一套 slim 插件（homeproxy/KMS/OpenList/DDNS/MaoFan），
+    # 配置和插件都在 main 上，dispatch 触发的 openwrt-builder.yml 会直接用这套配置，
+    # 不再有过去「打错分支产出无插件固件」的问题。
+    # 检测到新提交 → 自动 dispatch 构建（带撞车保护）。
     - name: Save New Commit Hash
       if: steps.cacheHash.outputs.cache-hit != 'true'
       env:
         COMMIT_HASH: ${{ steps.getHash.outputs.commitHash }}
       run: |
         echo "${COMMIT_HASH}" | tee .commitHash
+
+    - name: Dispatch build
+      id: dispatch
+      if: steps.cacheHash.outputs.cache-hit != 'true'
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        # 撞车保护：已有构建在跑/排队时跳过，避免同时编两个白烧 Actions 时长。
+        # 正在跑的那个已经 clone 了上游最新源码，本 commit 已被覆盖。
+        RUNNING=$(gh api "repos/${{ github.repository }}/actions/workflows/openwrt-builder.yml/runs?status=in_progress&per_page=1" --jq '.total_count' 2>/dev/null || echo 0)
+        QUEUED=$(gh api "repos/${{ github.repository }}/actions/workflows/openwrt-builder.yml/runs?status=queued&per_page=1" --jq '.total_count' 2>/dev/null || echo 0)
+        TOTAL=$((RUNNING + QUEUED))
+        if [ "$TOTAL" -gt 0 ]; then
+          echo "dispatched=false" >> "$GITHUB_OUTPUT"
+          echo "::warning::已有 $TOTAL 个构建在进行中/排队，跳过本次自动触发（正在跑的构建已使用上游最新源码）"
+          exit 0
+        fi
+        gh api --method POST \
+          -H "Accept: application/vnd.github+json" \
+          "repos/${{ github.repository }}/actions/workflows/openwrt-builder.yml/dispatches" \
+          -f ref=main
+        echo "dispatched=true" >> "$GITHUB_OUTPUT"
+        echo "::notice::已自动触发 RTL9617C OpenWrt Builder（ASIC 机型，slim 插件组合）"
 
     - name: Report update
       if: steps.cacheHash.outputs.cache-hit != 'true'
@@ -87,6 +102,7 @@ jobs:
         SHORT_HASH: ${{ steps.getHash.outputs.shortHash }}
         COMMIT_DATE: ${{ steps.getHash.outputs.date }}
         COMMIT_SUBJECT: ${{ steps.getHash.outputs.subject }}
+        DISPATCHED: ${{ steps.dispatch.outputs.dispatched }}
       run: |
         {
           echo "## ⚠️ RTL9617C OpenWrt 上游有新的提交"
@@ -98,13 +114,19 @@ jobs:
           echo "| 提交时间 | \`${COMMIT_DATE}\` |"
           echo "| 摘要 | ${COMMIT_SUBJECT//|/\\|} |"
           echo ""
-          echo "本工作流只做提醒，不自动触发构建。请手动触发："
+          if [ "$DISPATCHED" = "true" ]; then
+            echo "✅ 已自动触发 [RTL9617C OpenWrt Builder](../../actions/workflows/openwrt-builder.yml) 构建 ASIC 固件。"
+          else
+            echo "⏭️ 已有构建在进行中，本次跳过自动触发（正在跑的构建已使用上游最新源码）。"
+          fi
+          echo ""
+          echo "如构建失败或需换机型，可手动触发："
           echo ""
           echo "- [RTL9617C OpenWrt Builder](../../actions/workflows/openwrt-builder.yml) — 选机型编译"
           echo "- [Toolchain Builder](../../actions/workflows/toolchain-builder.yml) — 上游换了工具链版本时先编工具链"
         } >> "$GITHUB_STEP_SUMMARY"
 
-        echo "::warning title=RTL9617C 上游有更新::新提交 ${SHORT_HASH} — ${COMMIT_SUBJECT}。请手动触发 RTL9617C OpenWrt Builder。"
+        echo "::warning title=RTL9617C 上游有更新::新提交 ${SHORT_HASH} — ${COMMIT_SUBJECT}（自动触发=${DISPATCHED}）。"
 
     - name: Report no change
       if: steps.cacheHash.outputs.cache-hit == 'true'
