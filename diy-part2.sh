@@ -5,9 +5,10 @@
 # Description: RTL9617C OpenWrt DIY script part 2（在 .config 加载之后运行，cwd = openwrt 根目录）
 #
 #   1) 时区 Asia/Shanghai (CST-8)
-#   2) 校验 files/www/iptv.m3u8 是否被带入（只校验，不生成）
+#   2) QoS 插件显示名去 V2 后缀（智能硬件流控 v2 -> 智能硬件流控）
+#   3) rust bootstrap LLVM CI 404 修复
 #
-# 本仓库原则：**除下面这两项，其余全部保持 ponwrt 上游默认**。
+# 本仓库原则：**除下面这几项，其余全部保持 ponwrt 上游默认**。
 #   - 不改默认 LAN 地址（上游 192.168.1.1）
 #   - 不改主机名（上游 OpenWrt）
 #   - 不改主题（ponwrt 用 ImmortalWrt 的 luci feeds，默认已是 argon）
@@ -36,23 +37,23 @@ else
 fi
 
 # ---------------------------------------------------------
-# 2. 校验 IPTV 列表已随 files/ 带入
-#    workflow 在上一步已执行 `mv files openwrt/files`，OpenWrt 构建系统会把
-#    files/ 的内容原样覆盖进 rootfs。这里只做存在性与内容校验，出问题早报错。
-#    → 最终固件里的路径：/www/iptv.m3u8
-#    → 访问地址：http://192.168.1.1/iptv.m3u8
+# 2. QoS v2 显示名去 "v2" 后缀（2026-12-22 用户要求）
+#    插件包名/目录仍是 luci-app-rtl9617c-qos-v2（不能改，否则依赖断），
+#    只把界面上看到的中文串 "智能硬件流控 v2" 改成 "智能硬件流控"。
+#    LuCI 的菜单/页面标题走 i18n：menu.d/*.json 里是英文 msgid
+#    "Smart Hardware SQM v2"，运行时按 msgid 查 po -> msgstr 得到中文。
+#    所以只改 msgstr 中文串，不动 msgid，i18n 仍能命中。
+#    改 zh_Hans 的 .po 即可，编译 luci-i18n-...-zh-cn 时会重新生成 .lmo。
 # ---------------------------------------------------------
-IPTV="files/www/iptv.m3u8"
-
-if [ -f "$IPTV" ]; then
-  if head -n 1 "$IPTV" | grep -q '^#EXTM3U'; then
-    echo "✅ IPTV 列表已带入: /www/iptv.m3u8 ($(grep -c '^#EXTINF' "$IPTV") 个频道, $(wc -c < "$IPTV") 字节)"
-  else
-    echo "::error::$IPTV 首行不是 #EXTM3U，文件可能损坏"
-    exit 1
-  fi
+QOS_PO="$(find feeds -path '*luci-app-rtl9617c-qos-v2*' -name 'rtl9617c-qos-v2.po' -path '*zh_Hans*' 2>/dev/null | head -n1)"
+if [ -n "$QOS_PO" ]; then
+  # 只替换 msgstr（中文行），避免碰到 msgid 英文行导致翻译失配
+  sed -i 's/msgstr "智能硬件流控 v2"/msgstr "智能硬件流控"/' "$QOS_PO"
+  # 页面内其它带 v2 的中文串一并去掉后缀（长句里的 "智能硬件流控 v2"）
+  sed -i 's/智能硬件流控 v2/智能硬件流控/g' "$QOS_PO"
+  echo "✅ QoS 显示名已去 V2 后缀: $QOS_PO"
 else
-  echo "::warning::files/www/iptv.m3u8 不存在，固件将不含 IPTV 列表"
+  echo "::warning::未找到 qos-v2 的 zh_Hans 语言包，界面名称保持默认（智能硬件流控 v2）"
 fi
 
 # ---------------------------------------------------------

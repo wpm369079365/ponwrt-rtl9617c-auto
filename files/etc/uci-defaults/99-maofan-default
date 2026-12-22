@@ -5,5 +5,16 @@
 uci -q set luci.themes.Maofan=/luci-static/maofan
 uci -q set luci.main.mediaurlbase=/luci-static/maofan
 uci commit luci
+
+# 左上角品牌：MaoFan 主题 header.ut 读取 maofan.main.brand_title，
+# 留空则回退显示发行版名（ImmortalWrt）。设为 Mr.W 覆盖之。
+if [ -e /etc/config/maofan ]; then
+  uci -q set maofan.main.brand_title='Mr.W'
+  uci commit maofan
+else
+  # 主题配置尚未生成时，显式写一份最小配置，确保 Mr.W 生效
+  printf "%s\n" "config main 'main'" "	option brand_title 'Mr.W'" > /etc/config/maofan
+fi
+
 rm -f /tmp/luci-indexcache.* 2>/dev/null
 exit 0
