@@ -267,8 +267,16 @@ jobs:
           cat configs/kms-immortalwrt.config >> openwrt/.config
         fi
 
-        # MaoFan 主题的 uci-defaults 在 files/ 下，需随固件带入
-        [ -e files ] && mv files openwrt/files
+        # 把仓库自带的 files/ 合并进源码树（MaoFan 主题 uci-defaults、IPTV 列表等）。
+        # ⚠ 不能写 `mv files openwrt/files`：上游源码树本身已有 files/（含 www/），
+        #   mv 会把我们的目录塞进 openwrt/files/files/...，固件里全部丢失
+        #   （2026-12-24 排查：MaoFan 主题没激活、IPTV 列表缺失都由此引起）。
+        if [ -d files ]; then
+          mkdir -p openwrt/files
+          cp -a files/. openwrt/files/
+          echo "✅ 已合并 files/ -> openwrt/files:"
+          find openwrt/files -type f | sort
+        fi
         chmod +x "$DIY_P2_SH"
         cd openwrt
         "$GITHUB_WORKSPACE/$DIY_P2_SH"
@@ -890,8 +898,12 @@ jobs:
         gh release list --limit 100
         # 本次刚发布的 tag 必须排除，避免清理步骤把新包自己删掉（2026-12-18 踩过）。
         # 排除新 tag 后只保留最近 2 个旧 release，加上本次共 3 个。
+        # ⚠ 不能用 `gh release list --jq --arg ...`：gh 的 --jq 只接受一个 filter 表达式，
+        #   多传的 --arg 会被当成子命令（报 unknown command "keep" → exit 1，
+        #   2026-12-24 的 rtl9617c-2026.12.24-1806 构建就因此整轮判失败）。
+        #   改为管道交给系统的 jq。
         gh release list --limit 100 --json tagName,createdAt \
-          --jq --arg keep "$NEW_TAG" 'sort_by(.createdAt) | reverse | map(select(.tagName != $keep)) | .[2:] | .[].tagName' > /tmp/old-tags.txt
+          | jq -r --arg keep "$NEW_TAG" 'sort_by(.createdAt) | reverse | map(select(.tagName != $keep)) | .[2:] | .[].tagName' > /tmp/old-tags.txt
         while IFS= read -r tag; do
           if [ -z "$tag" ]; then
             continue

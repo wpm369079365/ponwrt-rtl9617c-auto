@@ -1,13 +1,14 @@
-# PonWrt TYFZA1 Auto Build（4GE / OpenClash 版）
+# PonWrt RTL9617C Auto Build
 
-天邑 **TYFZA1 4GE**（无 2.5G 网口）固件定制构建。基于 [`dhxdltx/Actions-OpenWrt-RTL9617C`](https://github.com/dhxdltx/Actions-OpenWrt-RTL9617C) 整体替换，默认机型 `tianyi_tyfza1_4ge`。
+Realtek **RTL9617C（Taurus）** 光猫多机型固件定制构建（按芯片命名，同一仓库覆盖 10 款机型）。基于上游 [`crysister/rtl9617c-immortalwrt`](https://github.com/crysister/rtl9617c-immortalwrt) 的 GitHub Actions 流水线，默认配置面向 **友华 PT1570-H10-CT 2.5G**，也可在下拉里选择任意 RTL9617C 机型。
 
-与原构建的差异：
-- **默认源码：`crysister/rtl9617c-immortalwrt`**（`master` 分支，ImmortalWrt 树；`immortalwrt` feeds 自带 **KMS / vlmcsd + Luci 管理页**）
-- **插件：honk → OpenClash**（`diy-part1.sh` 的 `ADD_OPENCLASH=true`，configs 与 required-packages 同步启用）
-- **KMS**：`configs/kms-immortalwrt.config` 在 immortalwrt 源下自动追加 `vlmcsd` / `luci-app-vlmcsd`；切回 lyq1996 源时自动跳过
-- **默认机型：tianyi_tyfza1_4ge**（4 个千兆网口版，无 2.5G）
-- 保留目标仓库的 RTL9617C 原生 PON/PE/QoS-v2 硬件卸载、FTTR、FXS/H.248、IPTV v2 等插件
+当前构建配置：
+- **默认源码：`crysister/rtl9617c-immortalwrt`**（`master` 分支，ImmortalWrt 树，内核 6.18；`immortalwrt` feeds 自带 **KMS / vlmcsd + LuCI 管理页**）
+- **插件组合（精简）**：`homeproxy`（sing-box-tiny）、`KMS/vlmcsd`、`OpenList`、`DDNS`、`MaoFan` 主题（左上角品牌 Mr.W）
+- **DNS/DHCP**：显式启用普通 `dnsmasq`（DNS + DHCPv4），DHCPv6/RA 由 `odhcpd-ipv6only` 提供 —— 缺 dnsmasq 会导致客户端无法自动获取 IP
+- **光猫原生功能全部保留**：PON / PE / QoS-v2 / **FXS 电话口（H.248）** / **IPTV v2 组播套件**（FTTR 保持不装）
+- 已移除：frpc / zerotier / upnp / filebrowser / OpenClash / honk / gecoosac / pkg-installer / 温度挂件
+- **默认机型：`tianyi_tyfza1_4ge_asic`**（Actions 下拉可选任意机型，含 PT1500 / PT1570 / TYFZA1 / TYFCA1 系列；`all` = 全部一起编）
 
 ---
 
@@ -90,11 +91,11 @@
 
 | 插件 | 本体 / 关键依赖 | 来源说明 |
 |---|---|---|
-| `luci-app-frpc` | `frpc` | 官方 OpenWrt `luci` / `packages` feed |
-| `luci-app-zerotier` | `zerotier` | `zerotier` 来自官方 `packages`；官方 `luci` 缺界面，由 `diy-part1.sh` 从 `immortalwrt/luci` 稀疏拉取并修正 `luci.mk` 路径 |
-| `luci-app-homeproxy` | `sing-box-tiny`、`firewall4`、`kmod-nft-tproxy`、`ucode-mod-digest` | `sing-box-tiny` 来自官方 `packages`（精简版，去掉 `libcronet`，保留 QUIC/uTLS/gVisor/Clash API）；由 `diy-part1.sh` 从 `immortalwrt/homeproxy` 拉取界面 |
-| `luci-app-gecoosac` | `gecoosac`、`openssl-util`、`coreutils-timeout` | 由 `diy-part1.sh` 从 `laipeng668/luci-app-gecoosac` 展平拷贝并修正 `LICENSE` 路径 |
-| `luci-app-upnp` | `miniupnpd` | 官方 OpenWrt `luci` / `packages` feed |
+| `luci-app-homeproxy` | `sing-box-tiny`、`firewall4`、`kmod-nft-tproxy`、`ucode-mod-digest` | `immortalwrt/luci` feed 自带 UI；`sing-box-tiny` 来自官方 `packages`（精简版，去掉 `libcronet`） |
+| `luci-app-ddns` | `ddns-scripts` | 官方 `luci` / `packages` feed |
+| `luci-app-openlist` | `openlist` | 官方 `luci` / `packages` feed |
+| `vlmcsd` / `luci-app-vlmcsd` | `vlmcsd` | `immortalwrt` feeds（仅 `crysister` 源，`configs/kms-immortalwrt.config` 按源追加） |
+| `luci-theme-maofan`（MaoFan 主题） | `luci-app-maofan`、`maofan-data`、`maofan-stun` | `diy-part1.sh` 从 `huladabang/luci-theme-maofan` 拉取 4 个包到 `package/custom`；`files/etc/uci-defaults/99-maofan-default` 首次开机切为默认主题并设品牌名 `Mr.W` |
 
 > 若将 `source` 切换为 `crysister/rtl9617c-immortalwrt`（其 feeds 自带 `immortalwrt/luci`），`diy-part1.sh` 会自动检测并跳过重复克隆 `luci-app-homeproxy` 与 `luci-app-zerotier`，避免重名包冲突。
 
@@ -118,8 +119,9 @@
 | `.github/required-packages.txt` | `defconfig` 后的必选包与禁装包（`!` 前缀）硬校验清单 |
 | `configs/rtl9617c.config` | RTL9617C 基准配置（公共套件 + 中文 LuCI + 附加插件组合） |
 | `configs/release.config` | 额外网络增强包（BBR / CAKE / flow offload / WireGuard / tproxy / UPnP 等），自动叠加 |
-| `diy-part1.sh` | feeds update 前拉取 `homeproxy` / `luci-app-zerotier` / `gecoosac` 到 `package/custom` |
-| `diy-part2.sh` | 配置加载后设置默认时区 `Asia/Shanghai` 并校验 `files/www/iptv.m3u8` |
+| `diy-part1.sh` | feeds update 前拉取 MaoFan 4 包与 FTTR feeds 到 `package/custom` / feeds |
+| `diy-part2.sh` | 配置加载后设置默认时区 `Asia/Shanghai`、校验 `files/` 合并与 `iptv.m3u8`、QoS 显示名去 v2、rust LLVM 修复 |
+| `files/etc/uci-defaults/99-maofan-default` | 首次开机激活 MaoFan 主题并设品牌名 `Mr.W` |
 | `files/www/iptv.m3u8` | 自定义 IPTV 直播列表，打包至固件 `/www/iptv.m3u8` |
 | `.config` | 与 `configs/rtl9617c.config` 同步的兜底配置 |
 

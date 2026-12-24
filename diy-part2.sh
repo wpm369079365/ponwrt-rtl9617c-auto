@@ -5,13 +5,14 @@
 # Description: RTL9617C OpenWrt DIY script part 2（在 .config 加载之后运行，cwd = openwrt 根目录）
 #
 #   1) 时区 Asia/Shanghai (CST-8)
-#   2) QoS 插件显示名去 V2 后缀（智能硬件流控 v2 -> 智能硬件流控）
-#   3) rust bootstrap LLVM CI 404 修复
+#   2) 校验 files/ 已正确合并（MaoFan uci-defaults / IPTV 列表），并校验 IPTV 列表内容
+#   3) QoS 插件显示名去 V2 后缀（智能硬件流控 v2 -> 智能硬件流控）
+#   4) rust bootstrap LLVM CI 404 修复
 #
 # 本仓库原则：**除下面这几项，其余全部保持 ponwrt 上游默认**。
 #   - 不改默认 LAN 地址（上游 192.168.1.1）
 #   - 不改主机名（上游 OpenWrt）
-#   - 不改主题（ponwrt 用 ImmortalWrt 的 luci feeds，默认已是 argon）
+#   - 不改主题（由 files/etc/uci-defaults/99-maofan-default 首次开机切到 MaoFan）
 #   - 不加固件版本后缀（保持上游 DISTRIB_DESCRIPTION 原样）
 #
 # 想改其中任何一项时，在对应位置显式加回改写逻辑即可。
@@ -37,7 +38,35 @@ else
 fi
 
 # ---------------------------------------------------------
-# 2. QoS v2 显示名去 "v2" 后缀（2026-12-22 用户要求）
+# 2. 校验 files/ 已正确合并进源码树（workflow 的 cp -a 合并）
+#    ⚠ 2026-12-24 踩坑：之前用 `mv files openwrt/files`，但上游源码树已有
+#      files/（含 www/），结果被塞成 openwrt/files/files/...，
+#      MaoFan uci-defaults 与 IPTV 列表全都没进固件（主题仍是 bootstrap）。
+#    这里硬校验，避免再次静默丢失。
+# ---------------------------------------------------------
+for f in files/etc/uci-defaults/99-maofan-default files/www/iptv.m3u8; do
+  if [ ! -f "$f" ]; then
+    echo "::error::$f 不存在 —— files/ 未正确合并（检查 workflow 的 files 合并步骤）"
+    exit 1
+  fi
+done
+if ! grep -q 'mediaurlbase' files/etc/uci-defaults/99-maofan-default; then
+  echo "::error::99-maofan-default 内容异常（缺少 mediaurlbase 设置）"
+  exit 1
+fi
+echo "✅ files/ 已合并: $(find files -type f | sort | tr '\n' ' ')"
+
+# IPTV 列表校验：首行必须是 #EXTM3U
+IPTV="files/www/iptv.m3u8"
+if [ "$(head -n 1 "$IPTV")" = "#EXTM3U" ]; then
+  echo "✅ IPTV 列表已带入: /www/iptv.m3u8 ($(grep -c '^#EXTINF' "$IPTV") 个频道, $(wc -c < "$IPTV") 字节)"
+else
+  echo "::error::$IPTV 首行不是 #EXTM3U，文件可能损坏"
+  exit 1
+fi
+
+# ---------------------------------------------------------
+# 3. QoS v2 显示名去 "v2" 后缀（2026-12-22 用户要求）
 #    插件包名/目录仍是 luci-app-rtl9617c-qos-v2（不能改，否则依赖断），
 #    只把界面上看到的中文串 "智能硬件流控 v2" 改成 "智能硬件流控"。
 #    LuCI 的菜单/页面标题走 i18n：menu.d/*.json 里是英文 msgid
@@ -57,7 +86,7 @@ else
 fi
 
 # ---------------------------------------------------------
-# 3. 修复 pinned packages feed 里 rust 包 bootstrap 下载 LLVM 404
+# 4. 修复 pinned packages feed 里 rust 包 bootstrap 下载 LLVM 404
 #    rtl9617c-pon-control（Rust OMCI）依赖 OpenWrt 的 rust 工具链。
 #    packages feed 锁定在 7a34fbb，其中 lang/rust/Makefile 写死
 #      HOST_CONFIGURE_ARGS += --set=llvm.download-ci-llvm=true

@@ -1,7 +1,7 @@
-# 精简固件 defconfig 后必须为 =y 的包（2026-12-22 更新）
+# 精简固件 defconfig 后必须为 =y 的包（2026-12-24 更新）
 # 第三方插件白名单：homeproxy / KMS(vlmcsd) / openlist / ddns
-# 光猫原生：PON / PE / QoS-v2
-#   （2026-12-22 按用户要求去掉 FTTR / FXS 语音 / 组播 IPTV）
+# 光猫原生：PON / PE / QoS-v2 / FXS 语音 / 组播 IPTV
+#   （2026-12-24 恢复 FXS 电话口与 IPTV v2；FTTR 保持不装）
 # 主题：MaoFan，左上角品牌 Mr.W。语法见 workflow「校验关键包」步骤。
 
 # RTL9617C 原生 PON / PE / QoS-v2
@@ -52,24 +52,30 @@ kmod-wireguard
 kmod-tcp-bbr
 ip-full
 
-# DNS/DHCP：由源码默认包提供（当前 crysister 树选中普通 dnsmasq），
-# 不纳入强校验——ImmortalWrt/OpenWrt 两树 dnsmasq choice 互斥，
-# 硬写任一侧都会让另一侧 defconfig 校验误报。homeproxy 不依赖 dnsmasq-full。
+# DNS + DHCPv4：必须安装普通 dnsmasq
+# 2026-12-24 踩坑：缺了它固件里只剩 odhcpd-ipv6only（不支持 DHCPv4），
+# 客户端拿不到 IP。显式校验防止 defconfig 静默剔除。
+dnsmasq
 
-# 2026-12-22 起：FTTR / FXS 语音 / IPTV 组播已按用户要求移除，
-# 不再纳入强校验；并在下面负面清单里确保它们不被重新拉起。
+# FXS 电话口 + H.248 语音网关（2026-12-24 恢复）
+audio-support
+kmod-sound-core
+kmod-rtl9617c-fxs
+rtl9617c-fxs-tools
+luci-app-rtl9617c-fxs
+rtl9617c-fxs-h248
+
+# IPTV v2 组播融合套件（2026-12-24 恢复）
+luci-app-rtl9617c-iptv-v2
 
 # 防撞车：不应出现的包
 # 注意：audio-support / kmod-sound-core 是通用底层包，可能被其它包依赖，
-# 不拉黑它们，只拉黑 FTTR/FXS/IPTV 的功能级专属包（避免 defconfig 依赖误报）。
+# 不拉黑它们，只拉黑 FTTR 与 FXS/IPTV 的互斥变体。
 !openwrt-fttr
 !luci-app-fttr
 !kmod-tyfza1-cane-fpga
-!kmod-rtl9617c-fxs
-!rtl9617c-fxs-tools
-!luci-app-rtl9617c-fxs
-!rtl9617c-fxs-h248
-!luci-app-rtl9617c-iptv-v2
+!rtl9617c-fxs-v90d
+!luci-app-rtl9617c-iptv-v2_WITH_RTP2HTTPD
 !luci-app-openclash
 !luci-app-frpc
 !frpc
@@ -91,6 +97,4 @@ ip-full
 !dockerd
 !luci-app-dockerman
 !luci-app-rtl9617c-qos
-!luci-app-rtl9617c-iptv-v2_WITH_RTP2HTTPD
-!rtl9617c-fxs-v90d
 !tyfza1-fttr-olt
