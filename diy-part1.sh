@@ -1,1 +1,326 @@
-IyEvYmluL2Jhc2gKIwojIOWfuuS6jiBQM1RFUlgvQWN0aW9ucy1PcGVuV3J0IOaooeadv+aUuemAoAojIEZpbGUgbmFtZTogZGl5LXBhcnQxLnNoCiMgRGVzY3JpcHRpb246IFJUTDk2MTdDIE9wZW5XcnQgRElZIHNjcmlwdCBwYXJ0IDHvvIjlnKggZmVlZHMgdXBkYXRlIOS5i+WJjei/kOihjO+8jGN3ZCA9IG9wZW53cnQg5qC555uu5b2V77yJCiMKIyDmnKzku5PlupPvvIhBY3Rpb25zLU9wZW5XcnQtUlRMOTYxN0PvvInnlKjpgJTvvJoKIyAgIOaKiiBseXExOTk2L3J0bDk2MTdjLW9wZW53cnTvvIjpu5jorqQgcmVmYWN0b3Ig5YiG5pSv77yJ57yW5oiQ5Zu65Lu277yM5YaF572u5bi455So5o+S5Lu257uE5ZCI77yaCiMgICAgIC0gUlRMOTYxN0Mg5YWo5aWX5Y6f55SfIFBPTiAvIFBFIC8gUW9TLXYyIC8gRlhTIC8gV0ZP77yI5p2l6IeqIGZlZWRzL3J0bDk2MTdj77yJCiMgICAgIC0gbHVjaS1hcHAtZnJwYyArIGZycGPvvIjlrpjmlrkgbHVjaSAvIHBhY2thZ2VzIGZlZWTvvIkKIyAgICAgLSBsdWNpLWFwcC16ZXJvdGllcu+8iOWumOaWuSBPcGVuV3J0IGx1Y2kg57y65q2k5YyF77yM5LuOIGltbW9ydGFsd3J0L2x1Y2kg56iA55aP5ouJ5Y+W77yJKyB6ZXJvdGllcu+8iOWumOaWuSBwYWNrYWdlcyBmZWVk77yJCiMgICAgIC0gbHVjaS1hcHAtaG9tZXByb3h577yI5a6Y5pa5IE9wZW5XcnQgbHVjaSDnvLrmraTljIXvvIzku44gaW1tb3J0YWx3cnQvaG9tZXByb3h5IOaLieWPlu+8iSsgc2luZy1ib3jvvIjlrpjmlrkgcGFja2FnZXMgZmVlZO+8iQojICAgICAtIGdlY29vc2FjICsgbHVjaS1hcHAtZ2Vjb29zYWPvvIhsYWlwZW5nNjY4L2x1Y2ktYXBwLWdlY29vc2Fj77yJCiMKCnNldCAtbyBwaXBlZmFpbAoKIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KIyDkuIrmuLggdGF1cnVzIOaUueWQjeWFvOWuueWxgu+8iDIwMjYtMTItMjIgY3J5c2lzdGVyIGQ5ZDkzMTYyYjfvvIkKIwojIOS4iua4uOaKiiB0YXJnZXQvbGludXgvcnRsOTYxN2Mg5pS55ZCN5Li6IHRhcmdldC9saW51eC90YXVydXPvvIwKIyDnm67moIfnrKblj7cgQ09ORklHX1RBUkdFVF9ydGw5NjE3YyAtPiBDT05GSUdfVEFSR0VUX3RhdXJ1c+OAggojIOacrOS7k+W6kyBvcGVud3J0LWJ1aWxkZXIueW1sIOaMieeUqOaIt+imgeaxguS/neaMgeWOn+agt++8jOehrOe8lueggeS6hiBydGw5NjE3YwojIOespuWPt+S4juagoemqjO+8m+i/memHjOWcqCBmZWVkcyB1cGRhdGUg5LmL5YmN5oqK5LiK5ri4IHRhcmdldCDmmKDlsITlm54gcnRsOTYxN2PvvIwKIyDkvb/lt6XkvZzmtYHml6DpnIDmlLnliqjljbPlj6/nu6fnu63nlKjmnIDmlrDkuIrmuLjmupDnoIHmnoTlu7rjgIIKIyAgIC0g5LuF5pS555uu5b2V5ZCN5LiOIEJPQVJEIOespuWPt++8jOS4jeaUuSBEVFMgLyDpqbHliqggLyDorr7lpIflrprkuYkKIyAgIC0g5ZCM5q2l5pS5IGNvbmZpZy9Db25maWcta2VybmVsLmluIOS4rSAzIOWkhCBUQVJHRVRfdGF1cnVzIOadoeS7tgojICAgLSDluYLnrYnvvJrlt7LmmK8gcnRsOTYxN2Mg5pe26Lez6L+HCiMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCmlmIFsgLWQgInRhcmdldC9saW51eC90YXVydXMiIF0gJiYgWyAhIC1kICJ0YXJnZXQvbGludXgvcnRsOTYxN2MiIF07IHRoZW4KICBtdiB0YXJnZXQvbGludXgvdGF1cnVzIHRhcmdldC9saW51eC9ydGw5NjE3YwogIHNlZCAtaSAncy9eQk9BUkQ6PXRhdXJ1cyQvQk9BUkQ6PXJ0bDk2MTdjLycgdGFyZ2V0L2xpbnV4L3J0bDk2MTdjL01ha2VmaWxlCiAgc2VkIC1pICdzL1xiVEFSR0VUX3RhdXJ1c1xiL1RBUkdFVF9ydGw5NjE3Yy9nJyBjb25maWcvQ29uZmlnLWtlcm5lbC5pbgogIGVjaG8gIuKchSDkuIrmuLggdGFyZ2V0L2xpbnV4L3RhdXJ1cyDlt7LlhbzlrrnmmKDlsITlm54gcnRsOTYxN2PvvIhCT0FSRCDkuI7lhoXmoLjmnaHku7blkIzmraXvvIkiCmZpCgplY2hvICI9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0iCmVjaG8gIuaLieWPluWPr+mAieaPkuS7tiAoZGl5LXBhcnQxLnNoIC0gUlRMOTYxN0MpIgplY2hvICI9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0iCgojIOS/ruWkjSBjcnlzaXN0ZXIvcnRsOTYxN2MtaW1tb3J0YWx3cnQg5LiK5ri4IGltYWdlL01ha2VmaWxlIOS4reeahOWMheWQjeaLvOWGmemUmeivr++8mgojIG5ldC9jb25udHJhY2stdG9vbHMg5Y+q5Lqn5Ye6IGNvbm50cmFjayAvIGNvbm50cmFja2TvvIzmsqHmnInlkI3kuLogY29ubnRyYWNrLXRvb2xzIOeahOWMhe+8jAojIOWcqCBQRVJfREVWSUNFX1JPT1RGUz15IOS4i+S8muWvvOiHtOacgOWQjiBhcGsg57uE6KOFIHJvb3RmcyDmiqUgImNvbm50cmFjay10b29scyAobm8gc3VjaCBwYWNrYWdlKSLjgIIKSU1HX01LPSJ0YXJnZXQvbGludXgvcnRsOTYxN2MvaW1hZ2UvTWFrZWZpbGUiCmlmIFsgLWYgIiRJTUdfTUsiIF0gJiYgZ3JlcCAtcXcgJ2Nvbm50cmFjay10b29scycgIiRJTUdfTUsiOyB0aGVuCiAgc2VkIC1pICdzL1xiY29ubnRyYWNrLXRvb2xzXGIvY29ubnRyYWNrL2cnICIkSU1HX01LIgogIGVjaG8gIuKchSDlt7Lkv67mraMgJElNR19NSyDkuK3nmoQgY29ubnRyYWNrLXRvb2xzIC0+IGNvbm50cmFjayIKZmkKClBLR19ESVI9InBhY2thZ2UvY3VzdG9tIgpta2RpciAtcCAiJFBLR19ESVIiCgpjbG9uZSgpIHsgICMgY2xvbmUgPHVybD4gPGRpcj4gW2JyYW5jaF0KICBsb2NhbCB1cmw9IiQxIiBkaXI9IiQyIiBicj0iJDMiCiAgWyAtZCAiJGRpciIgXSAmJiB7IGVjaG8gIuW3suWtmOWcqO+8jOi3s+i/hzogJGRpciI7IHJldHVybiAwOyB9CiAgZWNobyAiLS0tIGdpdCBjbG9uZSAkdXJsIC0+ICRkaXIgLS0tIgogIGlmIFsgLW4gIiRiciIgXTsgdGhlbgogICAgZ2l0IGNsb25lIC0tZGVwdGggMSAtYiAiJGJyIiAiJHVybCIgIiRkaXIiIDI+JjEgfCB0YWlsIC0zCiAgZWxzZQogICAgZ2l0IGNsb25lIC0tZGVwdGggMSAiJHVybCIgIiRkaXIiIDI+JjEgfCB0YWlsIC0zCiAgZmkKICBpZiBbIC1kICIkZGlyIiBdOyB0aGVuCiAgICBlY2hvICLinIUg5YWL6ZqG5oiQ5YqfOiAkZGlyIgogICAgcmV0dXJuIDAKICBmaQogIGVjaG8gIjo6ZXJyb3I6OuWFi+mahuWksei0pTogJHVybCIKICByZXR1cm4gMQp9CgojIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQojIEZUVFIgZmVlZHPvvIjorr7lpIfvvJrlpKnpgpEgVFlGWkExIC8gUlRMOTYxN0PvvIkKIwojIDEpIGZlbmdVaS9Qb25XUlQtVFlGWkExLUZUVFLvvJrlj6rkv53nlZkgdHlmemExLWZ0dHItb2x077yI5b2T5YmN6buY6K6k5YWz6Zet77yMCiMgICAg55WZ552A5pa55L6/5YiH5o2i77yJ44CC5a6D5LiO5LiL6Z2i5Lik5Liq5YyF6YO95Lya6KOFIGx1Y2ktYXBwLWZ0dHIuanNvbu+8jOS4jeiDveWQjOaXtuW8gO+8mwojICAgIOWFtuS9mSA0IOS4quebruW9leimgeS5iOS4jeaYr+eLrOeriyBPcGVuV3J0IOWMhe+8jOimgeS5iOS4juaWsCBmZWVkIOWQjOWQje+8jOWFqOmDqOa4heaOieOAggojIDIpIExhenVsaUthby9vcGVud3J0LWZ0dHIgQCBmZWF0L3RpYW55aS10eWZ6YTHvvJpSdXN0IOWQjuerryArIFRZRlpBMSBGUEdBIOmpseWKqAojIDMpIGNyeXNpc3Rlci9sdWNpLWFwcC1ydGw5NjE3Yy1mdHRyIEAgcGFja2FnZe+8mumFjeWllyBMdUNJIOaOp+WItuS4reW/gwojIOi/meS4pOS4quWIhuaUr+ato+aYryBjcnlzaXN0ZXIvcnRsOTYxN2MtcGFja2FnZXMg6YeM55qE5a2Q5qih5Z2X5oyH5ZCR54mI5pys44CCCiMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCkZUVFJfRkVFRD0iJHtHSVRIVUJfV09SS1NQQUNFOi0kUFdEfS9mdHRyLWZlZWQiCmlmIFsgISAtZCAiJEZUVFJfRkVFRCIgXTsgdGhlbgogIGlmICEgY2xvbmUgaHR0cHM6Ly9naXRodWIuY29tL2ZlbmdVaS9Qb25XUlQtVFlGWkExLUZUVFIuZ2l0ICIkRlRUUl9GRUVEIiBtYWluOyB0aGVuCiAgICBlY2hvICI6OmVycm9yOjpGVFRSIGZlZWQg5rqQ56CB5ouJ5Y+W5aSx6LSlIgogICAgZXhpdCAxCiAgZmkKZmkKaWYgWyAtZCAiJEZUVFJfRkVFRC9mdHRyIiBdOyB0aGVuCiAgcm0gLXJmICIkRlRUUl9GRUVEL2Z0dHIvbHVjaS1hcHAtZnR0ci1zcmMiIFwKICAgICAgICAgIiRGVFRSX0ZFRUQvZnR0ci90eWZ6YTEtZnR0ci1uaSIgXAogICAgICAgICAiJEZUVFJfRkVFRC9mdHRyL2x1Y2ktYXBwLWZ0dHIiIFwKICAgICAgICAgIiRGVFRSX0ZFRUQvZnR0ci9vcGVud3J0LWZ0dHIiCiAgaWYgISBncmVwIC1xICdzcmMtbGluayBmdHRyICcgZmVlZHMuY29uZi5kZWZhdWx0OyB0aGVuCiAgICBlY2hvICJzcmMtbGluayBmdHRyICRGVFRSX0ZFRUQvZnR0ciIgPj4gZmVlZHMuY29uZi5kZWZhdWx0CiAgICBlY2hvICLinIUg5bey6L+95YqgIEZUVFIgZmVlZDogJEZUVFJfRkVFRC9mdHRyIgogIGZpCiAgZWNobyAiICAgRlRUUiDlj6/nlKjljIU6ICQoZmluZCAiJEZUVFJfRkVFRC9mdHRyIiAtbWluZGVwdGggMSAtbWF4ZGVwdGggMSAtdHlwZSBkIC1wcmludGYgJyVmICcgMj4vZGV2L251bGwpIgplbHNlCiAgZWNobyAiOjplcnJvcjo6JEZUVFJfRkVFRC9mdHRyIOS4jeWtmOWcqO+8jEZUVFIgZmVlZCDmnKrmt7vliqAiCiAgZXhpdCAxCmZpCgpGVFRSX0NPUkVfRkVFRD0iJHtHSVRIVUJfV09SS1NQQUNFOi0kUFdEfS9mdHRyX2NvcmUtZmVlZCIKIyDkuIrmuLggcnRsOTYxN2MtcGFja2FnZXMg5bey5oqKIG9wZW53cnQtZnR0ciDlrZDmqKHlnZfliIbmlK/ku44gZmVhdC90aWFueWktdHlmemExCiMg5YiH5YiwIG1haW7vvIhUWUZaQTEg5LyY5YyW5bey5ZCI5YWlIG1haW4g5bm25bim5a6J5YWo5Yqg5Zu677yJ77yM6L+Z6YeM6Lef6ZqP5L+d5oyB5LiA6Ie044CCCmlmICEgY2xvbmUgaHR0cHM6Ly9naXRodWIuY29tL0xhenVsaUthby9vcGVud3J0LWZ0dHIuZ2l0ICIkRlRUUl9DT1JFX0ZFRUQiIG1haW47IHRoZW4KICBlY2hvICI6OmVycm9yOjpvcGVud3J0LWZ0dHIgKG1haW4pIOaLieWPluWksei0pSIKICBleGl0IDEKZmkKaWYgWyAtZiAiJEZUVFJfQ09SRV9GRUVEL2Z0dHIvTWFrZWZpbGUiIF0gJiYgWyAtZiAiJEZUVFJfQ09SRV9GRUVEL3R5ZnphMS1jYW5lLWZwZ2EvTWFrZWZpbGUiIF07IHRoZW4KICBpZiAhIGdyZXAgLXEgJ3NyYy1saW5rIGZ0dHJfY29yZSAnIGZlZWRzLmNvbmYuZGVmYXVsdDsgdGhlbgogICAgZWNobyAic3JjLWxpbmsgZnR0cl9jb3JlICRGVFRSX0NPUkVfRkVFRCIgPj4gZmVlZHMuY29uZi5kZWZhdWx0CiAgICBlY2hvICLinIUg5bey6L+95YqgIEZUVFIgY29yZSBmZWVkOiAkRlRUUl9DT1JFX0ZFRUQiCiAgZmkKZWxzZQogIGVjaG8gIjo6ZXJyb3I6Om9wZW53cnQtZnR0ciDnvLrlsJEgZnR0ci9NYWtlZmlsZSDmiJYgdHlmemExLWNhbmUtZnBnYS9NYWtlZmlsZSIKICBleGl0IDEKZmkKCkZUVFJfTFVDSV9GRUVEPSIke0dJVEhVQl9XT1JLU1BBQ0U6LSRQV0R9L2Z0dHJfbHVjaS1mZWVkIgppZiAhIGNsb25lIGh0dHBzOi8vZ2l0aHViLmNvbS9jcnlzaXN0ZXIvbHVjaS1hcHAtcnRsOTYxN2MtZnR0ci5naXQgIiRGVFRSX0xVQ0lfRkVFRCIgcGFja2FnZTsgdGhlbgogIGVjaG8gIjo6ZXJyb3I6Omx1Y2ktYXBwLXJ0bDk2MTdjLWZ0dHIgKHBhY2thZ2UpIOaLieWPluWksei0pSIKICBleGl0IDEKZmkKaWYgWyAtZiAiJEZUVFJfTFVDSV9GRUVEL01ha2VmaWxlIiBdOyB0aGVuCiAgaWYgISBncmVwIC1xICdzcmMtbGluayBmdHRyX2x1Y2kgJyBmZWVkcy5jb25mLmRlZmF1bHQ7IHRoZW4KICAgIGVjaG8gInNyYy1saW5rIGZ0dHJfbHVjaSAkRlRUUl9MVUNJX0ZFRUQiID4+IGZlZWRzLmNvbmYuZGVmYXVsdAogICAgZWNobyAi4pyFIOW3sui/veWKoCBGVFRSIEx1Q0kgZmVlZDogJEZUVFJfTFVDSV9GRUVEIgogIGZpCmVsc2UKICBlY2hvICI6OmVycm9yOjokRlRUUl9MVUNJX0ZFRUQvTWFrZWZpbGUg5LiN5a2Y5ZyoIgogIGV4aXQgMQpmaQoKIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KIyDmj5Lku7blvIDlhbPvvIgyMDI2LTEyLTE2IOeyvueugO+8muS7hSBob21lcHJveHkgLyBLTVMgLyBvcGVubGlzdCAvIGRkbnPvvIkKIyAgIEtNUyh2bG1jc2Qp44CBb3Blbmxpc3TjgIFkZG5z44CBaG9tZXByb3h5IOWdh+eUsSBpbW1vcnRhbHdydCBmZWVkcyDmj5DkvpvvvIwKIyAgIOWPqumcgOWcqCAuY29uZmlnIOmHjCA9ee+8jOaXoOmcgOWcqOatpCBjbG9uZeOAgmhvbmsgLyBvcGVuY2xhc2ggLyBnZWNvb3NhYyAvCiMgICB6ZXJvdGllciAvIGZpbGVicm93c2VyIC8gcGtnLWluc3RhbGxlciAvIHNxdWlzaHliaXJkIOWFqOmDqOWFs+mXreOAggojIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQpBRERfR0VDT09TQUM9ZmFsc2UgICAgICAgIyDpm4blrqIgQUPvvIjkuI3pnIDopoHvvIkKQUREX0hPTUVQUk9YWT10cnVlICAgICAgICMg55SxIGltbW9ydGFsd3J0L2x1Y2kgZmVlZCDoh6rluKbvvJvpnZ4gaW1tb3J0YWwg5rqQ5pe25omNIGNsb25lCkFERF9aRVJPVElFUl9MVUNJPWZhbHNlICAjIOS4jemcgOimgQpBRERfT1BFTkNMQVNIPWZhbHNlICAgICAgIyDnlKjmiLfkuI3pnIDopoEgT3BlbkNsYXNo77yI5bey5pyJIGhvbWVwcm94ee+8iQpBRERfUEFTU1dBTEwyPWZhbHNlCkFERF9NT1NETlM9ZmFsc2UKQUREX0xVQ0tZPWZhbHNlCgplY2hvICLinIUg57K+566A5Y+Y5L2T77ya5LuFIGhvbWVwcm94eSAvIEtNUyAvIG9wZW5saXN0IC8gZGRucyArIOWFieeMq+WOn+eUn+WKn+iDvSArIE1hb0ZhbiDkuLvpopgiCgpVU0VTX0lNTU9SVEFMX0xVQ0k9ZmFsc2UKaWYgWyAtZiBmZWVkcy5jb25mLmRlZmF1bHQgXSAmJiBncmVwIC1xaSAnaW1tb3J0YWx3cnQvbHVjaScgZmVlZHMuY29uZi5kZWZhdWx0OyB0aGVuCiAgVVNFU19JTU1PUlRBTF9MVUNJPXRydWUKICBlY2hvICLihLnvuI8g5qOA5rWL5Yiw5LiK5ri4IGZlZWRzIOS9v+eUqCBpbW1vcnRhbHdydC9sdWNp77yI6Ieq5bimIGhvbWVwcm94eSAvIHplcm90aWVyIEx1Q0nvvIkiCmZpCgojIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQojIE1hb0ZhbiDkuLvpopggKyDlrrbluq3nvZHnu5zku6rooajnm5jvvIhodWxhZGFiYW5nL2x1Y2ktdGhlbWUtbWFvZmFu77yJCiMgcGFja2FnZXMvIOS4iyA0IOS4quagh+WHhiBPcGVuV3J0IOWMhe+8mmx1Y2ktdGhlbWUtbWFvZmFuIC8gbHVjaS1hcHAtbWFvZmFuIC8KIyBtYW9mYW4tZGF0YSAvIG1hb2Zhbi1zdHVu44CCTWFrZWZpbGUg55SoICQoVE9QRElSKS9ydWxlcy5ta++8jOebtOaOpeaUviBwYWNrYWdlL2N1c3RvbeOAggojIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQpNQU9GQU5fVE1QPSIke0dJVEhVQl9XT1JLU1BBQ0U6LSRQV0R9L21hb2Zhbi10aGVtZS1zcmMiCmlmIGNsb25lIGh0dHBzOi8vZ2l0aHViLmNvbS9odWxhZGFiYW5nL2x1Y2ktdGhlbWUtbWFvZmFuLmdpdCAiJE1BT0ZBTl9UTVAiIG1haW47IHRoZW4KICBmb3IgbXBrZyBpbiBsdWNpLXRoZW1lLW1hb2ZhbiBsdWNpLWFwcC1tYW9mYW4gbWFvZmFuLWRhdGEgbWFvZmFuLXN0dW47IGRvCiAgICBybSAtcmYgIiRQS0dfRElSLyRtcGtnIgogICAgaWYgWyAtZCAiJE1BT0ZBTl9UTVAvcGFja2FnZXMvJG1wa2ciIF0gJiYgWyAtZiAiJE1BT0ZBTl9UTVAvcGFja2FnZXMvJG1wa2cvTWFrZWZpbGUiIF07IHRoZW4KICAgICAgY3AgLXIgIiRNQU9GQU5fVE1QL3BhY2thZ2VzLyRtcGtnIiAiJFBLR19ESVIvJG1wa2ciCiAgICAgIGVjaG8gIuKchSDlt7Lms6jlhaUgTWFvRmFuIOWMhTogJG1wa2ciCiAgICBlbHNlCiAgICAgIGVjaG8gIjo6ZXJyb3I6Ok1hb0ZhbiDljIXnvLrlpLHmiJbnu5PmnoTlj5jljJY6ICRtcGtnIgogICAgICBleGl0IDEKICAgIGZpCiAgZG9uZQogIHJtIC1yZiAiJE1BT0ZBTl9UTVAvLmdpdCIKZWxzZQogIGVjaG8gIjo6ZXJyb3I6Ok1hb0ZhbiDkuLvpopjmupDnoIHmi4nlj5blpLHotKUiCiAgZXhpdCAxCmZpCgojIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQojIGhvbWVwcm94ee+8iGltbW9ydGFsd3J0L2hvbWVwcm94ee+8mlVJICsg5a6I5oqk6L+b56iL77yM5L6d6LWWICtzaW5nLWJveO+8iQojIE1ha2VmaWxlIOWOn+eUn+S9v+eUqCBpbmNsdWRlICQoVE9QRElSKS9mZWVkcy9sdWNpL2x1Y2kubWvvvIzlj6/nm7TmjqXmlL4gcGFja2FnZS9jdXN0b20KIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KaWYgWyAiJEFERF9IT01FUFJPWFkiID0gInRydWUiIF07IHRoZW4KICBpZiBbICIkVVNFU19JTU1PUlRBTF9MVUNJIiA9ICJ0cnVlIiBdOyB0aGVuCiAgICBlY2hvICLij63vuI8g6Lez6L+HIGNsb25lIGhvbWVwcm94ee+8iGltbW9ydGFsd3J0L2x1Y2kgZmVlZCDlt7Loh6rluKbvvIzpgb/lhY3ph43lkI3ljIXlhrLnqoHvvIkiCiAgZWxzZQogICAgaWYgISBjbG9uZSBodHRwczovL2dpdGh1Yi5jb20vaW1tb3J0YWx3cnQvaG9tZXByb3h5ICIkUEtHX0RJUi9sdWNpLWFwcC1ob21lcHJveHkiIG1hc3RlcjsgdGhlbgogICAgICBlY2hvICI6OmVycm9yOjpsdWNpLWFwcC1ob21lcHJveHkg5ouJ5Y+W5aSx6LSl77yM5ZCO57utIGRlZmNvbmZpZyDkvJrpnZnpu5jliZTpmaTor6XljIUiCiAgICAgIGV4aXQgMQogICAgZmkKICAgIGlmIFsgISAtZiAiJFBLR19ESVIvbHVjaS1hcHAtaG9tZXByb3h5L01ha2VmaWxlIiBdOyB0aGVuCiAgICAgIGVjaG8gIjo6ZXJyb3I6OiRQS0dfRElSL2x1Y2ktYXBwLWhvbWVwcm94eS9NYWtlZmlsZSDkuI3lrZjlnKjvvIzljIXml6Dms5XooqvntKLlvJUiCiAgICAgIGV4aXQgMQogICAgZmkKICAgIHJtIC1yZiAiJFBLR19ESVIvbHVjaS1hcHAtaG9tZXByb3h5Ly5naXQiCiAgICBlY2hvICLinIUg5bey5bCx57uqOiBsdWNpLWFwcC1ob21lcHJveHkiCiAgZmkKZmkKCiMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCiMgbHVjaS1hcHAtemVyb3RpZXLvvIjlrpjmlrkgT3BlbldydCBsdWNpIOaXoOatpOWMhe+8jOS7jiBpbW1vcnRhbHdydC9sdWNpIOeogOeWj+aLieWPlu+8iQojIOKaoCDlv4XpobvlsIYgTWFrZWZpbGUg6YeM55qEIGBpbmNsdWRlIC4uLy4uL2x1Y2kubWtgIOaUueS4uiBgaW5jbHVkZSAkKFRPUERJUikvZmVlZHMvbHVjaS9sdWNpLm1rYAojIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQppZiBbICIkQUREX1pFUk9USUVSX0xVQ0kiID0gInRydWUiIF07IHRoZW4KICBpZiBbICIkVVNFU19JTU1PUlRBTF9MVUNJIiA9ICJ0cnVlIiBdOyB0aGVuCiAgICBlY2hvICLij63vuI8g6Lez6L+HIGNsb25lIGx1Y2ktYXBwLXplcm90aWVy77yIaW1tb3J0YWx3cnQvbHVjaSBmZWVkIOW3suiHquW4pu+8jOmBv+WFjemHjeWQjeWMheWGsueqge+8iSIKICBlbHNlCiAgICBaVF9UTVA9IiQobWt0ZW1wIC1kKS9pbW1vcnRhbC1sdWNpIgogICAgZWNobyAiLS0tIHNwYXJzZSBjbG9uZSBpbW1vcnRhbHdydC9sdWNpIGFwcGxpY2F0aW9ucy9sdWNpLWFwcC16ZXJvdGllciAtLS0iCiAgICBpZiBnaXQgY2xvbmUgLS1kZXB0aCAxIC0tZmlsdGVyPWJsb2I6bm9uZSAtLXNwYXJzZSAtYiBtYXN0ZXIgaHR0cHM6Ly9naXRodWIuY29tL2ltbW9ydGFsd3J0L2x1Y2kgIiRaVF9UTVAiIDI+JjEgfCB0YWlsIC0zIFwKICAgICAgICYmIGdpdCAtQyAiJFpUX1RNUCIgc3BhcnNlLWNoZWNrb3V0IHNldCBhcHBsaWNhdGlvbnMvbHVjaS1hcHAtemVyb3RpZXIgXAogICAgICAgJiYgWyAtZiAiJFpUX1RNUC9hcHBsaWNhdGlvbnMvbHVjaS1hcHAtemVyb3RpZXIvTWFrZWZpbGUiIF07IHRoZW4KICAgICAgcm0gLXJmICIkUEtHX0RJUi9sdWNpLWFwcC16ZXJvdGllciIKICAgICAgY3AgLXIgIiRaVF9UTVAvYXBwbGljYXRpb25zL2x1Y2ktYXBwLXplcm90aWVyIiAiJFBLR19ESVIvbHVjaS1hcHAtemVyb3RpZXIiCiAgICAgIHNlZCAtaSAnc3xpbmNsdWRlIFwuXC4vXC5cLi9sdWNpXC5ta3xpbmNsdWRlICQoVE9QRElSKS9mZWVkcy9sdWNpL2x1Y2kubWt8JyAiJFBLR19ESVIvbHVjaS1hcHAtemVyb3RpZXIvTWFrZWZpbGUiCiAgICAgIGlmIGdyZXAgLXEgJ1wuXC4vXC5cLi9sdWNpXC5taycgIiRQS0dfRElSL2x1Y2ktYXBwLXplcm90aWVyL01ha2VmaWxlIjsgdGhlbgogICAgICAgIGVjaG8gIjo6ZXJyb3I6Omx1Y2ktYXBwLXplcm90aWVyIE1ha2VmaWxlIOmHjOeahCAuLi8uLi9sdWNpLm1rIOabv+aNouWksei0pSIKICAgICAgICBleGl0IDEKICAgICAgZmkKICAgICAgZWNobyAi4pyFIOW3suWwsee7qjogbHVjaS1hcHAtemVyb3RpZXLvvIhsdWNpLm1rIOi3r+W+hOW3suS/ruato++8iSIKICAgIGVsc2UKICAgICAgZWNobyAiOjplcnJvcjo6bHVjaS1hcHAtemVyb3RpZXIg5ouJ5Y+W5aSx6LSlIgogICAgICBybSAtcmYgIiRaVF9UTVAiCiAgICAgIGV4aXQgMQogICAgZmkKICAgIHJtIC1yZiAiJFpUX1RNUCIKICBmaQpmaQoKIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KIyBwYXNzd2FsbDIKIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KaWYgWyAiJEFERF9QQVNTV0FMTDIiID0gInRydWUiIF07IHRoZW4KICBjbG9uZSBodHRwczovL2dpdGh1Yi5jb20vT3BlbndydC1QYXNzd2FsbC9vcGVud3J0LXBhc3N3YWxsMiAiJFBLR19ESVIvb3BlbndydC1wYXNzd2FsbDIiIG1haW4KICBjbG9uZSBodHRwczovL2dpdGh1Yi5jb20veGlhb3JvdWppL29wZW53cnQtcGFzc3dhbGwtcGFja2FnZXMgIiRQS0dfRElSL29wZW53cnQtcGFzc3dhbGwtcGFja2FnZXMiIG1haW4KZmkKCiMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCiMgb3BlbmNsYXNoCiMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCmlmIFsgIiRBRERfT1BFTkNMQVNIIiA9ICJ0cnVlIiBdOyB0aGVuCiAgZWNobyAiOjp3YXJuaW5nOjpPcGVuQ2xhc2gg5Lya6Kem5Y+RIFJ1YnkvUnVzdCDnvJbor5HvvIzogJfml7bmnoHplb8iCiAgY2xvbmUgaHR0cHM6Ly9naXRodWIuY29tL3Zlcm5lc29uZy9PcGVuQ2xhc2ggIiRQS0dfRElSL09wZW5DbGFzaCIgbWFzdGVyCiAgbXYgIiRQS0dfRElSL09wZW5DbGFzaC9sdWNpLWFwcC1vcGVuY2xhc2giICIkUEtHX0RJUi9sdWNpLWFwcC1vcGVuY2xhc2giIDI+L2Rldi9udWxsCiAgcm0gLXJmICIkUEtHX0RJUi9PcGVuQ2xhc2giCmZpCgojIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQojIG1vc2RucwojIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQppZiBbICIkQUREX01PU0ROUyIgPSAidHJ1ZSIgXTsgdGhlbgogIE1EX1RNUD0iJChta3RlbXAgLWQpL21vc2RucyIKICBpZiBjbG9uZSBodHRwczovL2dpdGh1Yi5jb20vc2J3bWwvbHVjaS1hcHAtbW9zZG5zICIkTURfVE1QIiB2NSBcCiAgICAgJiYgWyAtZiAiJE1EX1RNUC9sdWNpLWFwcC1tb3NkbnMvTWFrZWZpbGUiIF07IHRoZW4KICAgIHJtIC1yZiAiJFBLR19ESVIvbHVjaS1hcHAtbW9zZG5zIiAiJFBLR19ESVIvZ2VvMnR4dCIKICAgIGNwIC1yICIkTURfVE1QL2x1Y2ktYXBwLW1vc2RucyIgIiRQS0dfRElSLyIKICAgIGlmIFsgLWYgIiRNRF9UTVAvZ2VvMnR4dC9NYWtlZmlsZSIgXTsgdGhlbgogICAgICBjcCAtciAiJE1EX1RNUC9nZW8ydHh0IiAiJFBLR19ESVIvIgogICAgICBlY2hvICLinIUg5bey5ou36LSdOiBnZW8ydHh077yIbHVjaS1hcHAtbW9zZG5zIOS+nei1lu+8iSIKICAgIGZpCiAgICBlY2hvICLinIUg5bey5ou36LSdOiBsdWNpLWFwcC1tb3NkbnPvvIjmnKzkvZPnlKggZmVlZHPvvIkiCiAgZWxzZQogICAgZWNobyAiOjplcnJvcjo6bHVjaS1hcHAtbW9zZG5zIOaLieWPluWksei0peaIlue7k+aehOWPmOWMliIKICBmaQogIHJtIC1yZiAiJE1EX1RNUCIKZmkKCiMgLS0tIGx1Y2t5IC0tLQppZiBbICIkQUREX0xVQ0tZIiA9ICJ0cnVlIiBdOyB0aGVuCiAgY2xvbmUgaHR0cHM6Ly9naXRodWIuY29tL3NpcnBkYm95L2x1Y2ktYXBwLWx1Y2t5ICIkUEtHX0RJUi9sdWNpLWFwcC1sdWNreSIgbWFpbgpmaQoKIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KIyBnZWNvb3NhY++8iOmbhuWuoiBBQyDmjqfliLblmajvvIxsYWlwZW5nNjY4IOeahCBKUyDlop7lvLrniYjvvIkKIyAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KaWYgWyAiJEFERF9HRUNPT1NBQyIgPSAidHJ1ZSIgXTsgdGhlbgogIEdFQ09fVE1QPSIkKG1rdGVtcCAtZCkvZ2Vjb29zYWMiCiAgaWYgY2xvbmUgaHR0cHM6Ly9naXRodWIuY29tL2xhaXBlbmc2NjgvbHVjaS1hcHAtZ2Vjb29zYWMgIiRHRUNPX1RNUCIgbWFpbiBcCiAgICAgJiYgWyAtZiAiJEdFQ09fVE1QL2dlY29vc2FjL01ha2VmaWxlIiBdIFwKICAgICAmJiBbIC1mICIkR0VDT19UTVAvbHVjaS1hcHAtZ2Vjb29zYWMvTWFrZWZpbGUiIF0gXAogICAgICYmIFsgLWYgIiRHRUNPX1RNUC9MSUNFTlNFIiBdOyB0aGVuCiAgICBybSAtcmYgIiRQS0dfRElSL2dlY29vc2FjIiAiJFBLR19ESVIvbHVjaS1hcHAtZ2Vjb29zYWMiCiAgICBjcCAtciAiJEdFQ09fVE1QL2dlY29vc2FjIiAiJFBLR19ESVIvIgogICAgY3AgLXIgIiRHRUNPX1RNUC9sdWNpLWFwcC1nZWNvb3NhYyIgIiRQS0dfRElSLyIKCiAgICBjcCAtZiAiJEdFQ09fVE1QL0xJQ0VOU0UiICIkUEtHX0RJUi9nZWNvb3NhYy9MSUNFTlNFIgogICAgc2VkIC1pICdzfFwuXC4vTElDRU5TRXwkKENVUkRJUikvTElDRU5TRXwnICIkUEtHX0RJUi9nZWNvb3NhYy9NYWtlZmlsZSIKICAgIGlmIGdyZXAgLXEgJ1wuXC4vTElDRU5TRScgIiRQS0dfRElSL2dlY29vc2FjL01ha2VmaWxlIjsgdGhlbgogICAgICBlY2hvICI6OmVycm9yOjpnZWNvb3NhYyBNYWtlZmlsZSDph4znmoQgLi4vTElDRU5TRSDmsqHmm7/mjaLmiJDlip/vvIzkuIrmuLjnu5PmnoTlj6/og73lj5jkuoYiCiAgICAgIGV4aXQgMQogICAgZmkKCiAgICBlY2hvICIgICBnZWNvb3NhYyDniYjmnKw6ICQoZ3JlcCAtbTEgJ15QS0dfVkVSU0lPTicgIiRQS0dfRElSL2dlY29vc2FjL01ha2VmaWxlIiAyPi9kZXYvbnVsbCkiCiAgZWxzZQogICAgZWNobyAiOjplcnJvcjo6Z2Vjb29zYWMg5ouJ5Y+W5aSx6LSl5oiW5LuT5bqT57uT5p6E5Y+Y5YyW77yI6ZyA6KaBIGdlY29vc2FjLyDkuI4gbHVjaS1hcHAtZ2Vjb29zYWMvIOS4pOS4quWtkOebruW9le+8iSIKICAgIGV4aXQgMQogIGZpCiAgcm0gLXJmICIkR0VDT19UTVAiCmZpCgojIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQojIOagoemqjO+8mum7mOiupOW8gOWQr+eahOaPkuS7tuW/hemhu+aLieWIsO+8jOWQpuWImSBkZWZjb25maWcg5Lya6Z2Z6buY5YmU6ZmkCiMgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCmlmIFsgIiRBRERfR0VDT09TQUMiID0gInRydWUiIF07IHRoZW4KICBmb3IgZCBpbiBnZWNvb3NhYyBsdWNpLWFwcC1nZWNvb3NhYzsgZG8KICAgIGlmIFsgISAtZiAiJFBLR19ESVIvJGQvTWFrZWZpbGUiIF07IHRoZW4KICAgICAgZWNobyAiOjplcnJvcjo6JGQg5pyq5ouJ5Yiw77yMY29uZmlnIOmHjOeahCA9eSDkvJrooqsgZGVmY29uZmlnIOWJlOmZpCIKICAgICAgZXhpdCAxCiAgICBmaQogIGRvbmUKZmkKCmlmIFsgIiRVU0VTX0lNTU9SVEFMX0xVQ0kiICE9ICJ0cnVlIiBdOyB0aGVuCiAgaWYgWyAiJEFERF9IT01FUFJPWFkiID0gInRydWUiIF0gJiYgWyAhIC1mICIkUEtHX0RJUi9sdWNpLWFwcC1ob21lcHJveHkvTWFrZWZpbGUiIF07IHRoZW4KICAgIGVjaG8gIjo6ZXJyb3I6Omx1Y2ktYXBwLWhvbWVwcm94eSDmnKrmi4nliLAiCiAgICBleGl0IDEKICBmaQogIGlmIFsgIiRBRERfWkVST1RJRVJfTFVDSSIgPSAidHJ1ZSIgXSAmJiBbICEgLWYgIiRQS0dfRElSL2x1Y2ktYXBwLXplcm90aWVyL01ha2VmaWxlIiBdOyB0aGVuCiAgICBlY2hvICI6OmVycm9yOjpsdWNpLWFwcC16ZXJvdGllciDmnKrmi4nliLAiCiAgICBleGl0IDEKICBmaQpmaQoKZWNobyAiPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09IgplY2hvICJkaXktcGFydDEuc2gg5a6M5oiQIgplY2hvICI9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0iCg==
+#!/bin/bash
+#
+# 基于 P3TERX/Actions-OpenWrt 模板改造
+# File name: diy-part1.sh
+# Description: RTL9617C OpenWrt DIY script part 1（在 feeds update 之前运行，cwd = openwrt 根目录）
+#
+# 本仓库（Actions-OpenWrt-RTL9617C）用途：
+#   把 lyq1996/rtl9617c-openwrt（默认 refactor 分支）编成固件，内置常用插件组合：
+#     - RTL9617C 全套原生 PON / PE / QoS-v2 / FXS / WFO（来自 feeds/rtl9617c）
+#     - luci-app-frpc + frpc（官方 luci / packages feed）
+#     - luci-app-zerotier（官方 OpenWrt luci 缺此包，从 immortalwrt/luci 稀疏拉取）+ zerotier（官方 packages feed）
+#     - luci-app-homeproxy（官方 OpenWrt luci 缺此包，从 immortalwrt/homeproxy 拉取）+ sing-box（官方 packages feed）
+#     - gecoosac + luci-app-gecoosac（laipeng668/luci-app-gecoosac）
+#
+
+set -o pipefail
+
+# ---------------------------------------------------------
+# 上游 taurus 改名兼容层（2026-12-22 crysister d9d93162b7）
+#
+# 上游把 target/linux/rtl9617c 改名为 target/linux/taurus，
+# 目标符号 CONFIG_TARGET_rtl9617c -> CONFIG_TARGET_taurus。
+# 本仓库 openwrt-builder.yml 按用户要求保持原样，硬编码了 rtl9617c
+# 符号与校验；这里在 feeds update 之前把上游 target 映射回 rtl9617c，
+# 使工作流无需改动即可继续用最新上游源码构建。
+#   - 仅改目录名与 BOARD 符号，不改 DTS / 驱动 / 设备定义
+#   - 同步改 config/Config-kernel.in 中 3 处 TARGET_taurus 条件
+#   - 幂等：已是 rtl9617c 时跳过
+# ---------------------------------------------------------
+if [ -d "target/linux/taurus" ] && [ ! -d "target/linux/rtl9617c" ]; then
+  mv target/linux/taurus target/linux/rtl9617c
+  sed -i 's/^BOARD:=taurus$/BOARD:=rtl9617c/' target/linux/rtl9617c/Makefile
+  sed -i 's/\bTARGET_taurus\b/TARGET_rtl9617c/g' config/Config-kernel.in
+  echo "✅ 上游 target/linux/taurus 已兼容映射回 rtl9617c（BOARD 与内核条件同步）"
+fi
+
+echo "=========================================="
+echo "拉取可选插件 (diy-part1.sh - RTL9617C)"
+echo "=========================================="
+
+# 修复 crysister/rtl9617c-immortalwrt 上游 image/Makefile 中的包名拼写错误：
+# net/conntrack-tools 只产出 conntrack / conntrackd，没有名为 conntrack-tools 的包，
+# 在 PER_DEVICE_ROOTFS=y 下会导致最后 apk 组装 rootfs 报 "conntrack-tools (no such package)"。
+IMG_MK="target/linux/rtl9617c/image/Makefile"
+if [ -f "$IMG_MK" ] && grep -qw 'conntrack-tools' "$IMG_MK"; then
+  sed -i 's/\bconntrack-tools\b/conntrack/g' "$IMG_MK"
+  echo "✅ 已修正 $IMG_MK 中的 conntrack-tools -> conntrack"
+fi
+
+PKG_DIR="package/custom"
+mkdir -p "$PKG_DIR"
+
+clone() {  # clone <url> <dir> [branch]
+  local url="$1" dir="$2" br="$3"
+  [ -d "$dir" ] && { echo "已存在，跳过: $dir"; return 0; }
+  echo "--- git clone $url -> $dir ---"
+  if [ -n "$br" ]; then
+    git clone --depth 1 -b "$br" "$url" "$dir" 2>&1 | tail -3
+  else
+    git clone --depth 1 "$url" "$dir" 2>&1 | tail -3
+  fi
+  if [ -d "$dir" ]; then
+    echo "✅ 克隆成功: $dir"
+    return 0
+  fi
+  echo "::error::克隆失败: $url"
+  return 1
+}
+
+# ---------------------------------------------------------
+# FTTR feeds（设备：天邑 TYFZA1 / RTL9617C）
+#
+# 1) fengUi/PonWRT-TYFZA1-FTTR：只保留 tyfza1-fttr-olt（当前默认关闭，
+#    留着方便切换）。它与下面两个包都会装 luci-app-fttr.json，不能同时开；
+#    其余 4 个目录要么不是独立 OpenWrt 包，要么与新 feed 同名，全部清掉。
+# 2) LazuliKao/openwrt-fttr @ feat/tianyi-tyfza1：Rust 后端 + TYFZA1 FPGA 驱动
+# 3) crysister/luci-app-rtl9617c-fttr @ package：配套 LuCI 控制中心
+# 这两个分支正是 crysister/rtl9617c-packages 里的子模块指向版本。
+# ---------------------------------------------------------
+FTTR_FEED="${GITHUB_WORKSPACE:-$PWD}/fttr-feed"
+if [ ! -d "$FTTR_FEED" ]; then
+  if ! clone https://github.com/fengUi/PonWRT-TYFZA1-FTTR.git "$FTTR_FEED" main; then
+    echo "::error::FTTR feed 源码拉取失败"
+    exit 1
+  fi
+fi
+if [ -d "$FTTR_FEED/fttr" ]; then
+  rm -rf "$FTTR_FEED/fttr/luci-app-fttr-src" \
+         "$FTTR_FEED/fttr/tyfza1-fttr-ni" \
+         "$FTTR_FEED/fttr/luci-app-fttr" \
+         "$FTTR_FEED/fttr/openwrt-fttr"
+  if ! grep -q 'src-link fttr ' feeds.conf.default; then
+    echo "src-link fttr $FTTR_FEED/fttr" >> feeds.conf.default
+    echo "✅ 已追加 FTTR feed: $FTTR_FEED/fttr"
+  fi
+  echo "   FTTR 可用包: $(find "$FTTR_FEED/fttr" -mindepth 1 -maxdepth 1 -type d -printf '%f ' 2>/dev/null)"
+else
+  echo "::error::$FTTR_FEED/fttr 不存在，FTTR feed 未添加"
+  exit 1
+fi
+
+FTTR_CORE_FEED="${GITHUB_WORKSPACE:-$PWD}/fttr_core-feed"
+# 上游 rtl9617c-packages 已把 openwrt-fttr 子模块分支从 feat/tianyi-tyfza1
+# 切到 main（TYFZA1 优化已合入 main 并带安全加固），这里跟随保持一致。
+if ! clone https://github.com/LazuliKao/openwrt-fttr.git "$FTTR_CORE_FEED" main; then
+  echo "::error::openwrt-fttr (main) 拉取失败"
+  exit 1
+fi
+if [ -f "$FTTR_CORE_FEED/fttr/Makefile" ] && [ -f "$FTTR_CORE_FEED/tyfza1-cane-fpga/Makefile" ]; then
+  if ! grep -q 'src-link fttr_core ' feeds.conf.default; then
+    echo "src-link fttr_core $FTTR_CORE_FEED" >> feeds.conf.default
+    echo "✅ 已追加 FTTR core feed: $FTTR_CORE_FEED"
+  fi
+else
+  echo "::error::openwrt-fttr 缺少 fttr/Makefile 或 tyfza1-cane-fpga/Makefile"
+  exit 1
+fi
+
+FTTR_LUCI_FEED="${GITHUB_WORKSPACE:-$PWD}/fttr_luci-feed"
+if ! clone https://github.com/crysister/luci-app-rtl9617c-fttr.git "$FTTR_LUCI_FEED" package; then
+  echo "::error::luci-app-rtl9617c-fttr (package) 拉取失败"
+  exit 1
+fi
+if [ -f "$FTTR_LUCI_FEED/Makefile" ]; then
+  if ! grep -q 'src-link fttr_luci ' feeds.conf.default; then
+    echo "src-link fttr_luci $FTTR_LUCI_FEED" >> feeds.conf.default
+    echo "✅ 已追加 FTTR LuCI feed: $FTTR_LUCI_FEED"
+  fi
+else
+  echo "::error::$FTTR_LUCI_FEED/Makefile 不存在"
+  exit 1
+fi
+
+# ---------------------------------------------------------
+# 插件开关（2026-12-16 精简：仅 homeproxy / KMS / openlist / ddns）
+#   KMS(vlmcsd)、openlist、ddns、homeproxy 均由 immortalwrt feeds 提供，
+#   只需在 .config 里 =y，无需在此 clone。honk / openclash / gecoosac /
+#   zerotier / filebrowser / pkg-installer / squishybird 全部关闭。
+# ---------------------------------------------------------
+ADD_GECOOSAC=false       # 集客 AC（不需要）
+ADD_HOMEPROXY=true       # 由 immortalwrt/luci feed 自带；非 immortal 源时才 clone
+ADD_ZEROTIER_LUCI=false  # 不需要
+ADD_OPENCLASH=false      # 用户不需要 OpenClash（已有 homeproxy）
+ADD_PASSWALL2=false
+ADD_MOSDNS=false
+ADD_LUCKY=false
+
+echo "✅ 精简变体：仅 homeproxy / KMS / openlist / ddns + 光猫原生功能 + MaoFan 主题"
+
+USES_IMMORTAL_LUCI=false
+if [ -f feeds.conf.default ] && grep -qi 'immortalwrt/luci' feeds.conf.default; then
+  USES_IMMORTAL_LUCI=true
+  echo "ℹ️ 检测到上游 feeds 使用 immortalwrt/luci（自带 homeproxy / zerotier LuCI）"
+fi
+
+# ---------------------------------------------------------
+# MaoFan 主题 + 家庭网络仪表盘（huladabang/luci-theme-maofan）
+# packages/ 下 4 个标准 OpenWrt 包：luci-theme-maofan / luci-app-maofan /
+# maofan-data / maofan-stun。Makefile 用 $(TOPDIR)/rules.mk，直接放 package/custom。
+# ---------------------------------------------------------
+MAOFAN_TMP="${GITHUB_WORKSPACE:-$PWD}/maofan-theme-src"
+if clone https://github.com/huladabang/luci-theme-maofan.git "$MAOFAN_TMP" main; then
+  for mpkg in luci-theme-maofan luci-app-maofan maofan-data maofan-stun; do
+    rm -rf "$PKG_DIR/$mpkg"
+    if [ -d "$MAOFAN_TMP/packages/$mpkg" ] && [ -f "$MAOFAN_TMP/packages/$mpkg/Makefile" ]; then
+      cp -r "$MAOFAN_TMP/packages/$mpkg" "$PKG_DIR/$mpkg"
+      echo "✅ 已注入 MaoFan 包: $mpkg"
+    else
+      echo "::error::MaoFan 包缺失或结构变化: $mpkg"
+      exit 1
+    fi
+  done
+  rm -rf "$MAOFAN_TMP/.git"
+else
+  echo "::error::MaoFan 主题源码拉取失败"
+  exit 1
+fi
+
+# ---------------------------------------------------------
+# homeproxy（immortalwrt/homeproxy：UI + 守护进程，依赖 +sing-box）
+# Makefile 原生使用 include $(TOPDIR)/feeds/luci/luci.mk，可直接放 package/custom
+# ---------------------------------------------------------
+if [ "$ADD_HOMEPROXY" = "true" ]; then
+  if [ "$USES_IMMORTAL_LUCI" = "true" ]; then
+    echo "⏭️ 跳过 clone homeproxy（immortalwrt/luci feed 已自带，避免重名包冲突）"
+  else
+    if ! clone https://github.com/immortalwrt/homeproxy "$PKG_DIR/luci-app-homeproxy" master; then
+      echo "::error::luci-app-homeproxy 拉取失败，后续 defconfig 会静默剔除该包"
+      exit 1
+    fi
+    if [ ! -f "$PKG_DIR/luci-app-homeproxy/Makefile" ]; then
+      echo "::error::$PKG_DIR/luci-app-homeproxy/Makefile 不存在，包无法被索引"
+      exit 1
+    fi
+    rm -rf "$PKG_DIR/luci-app-homeproxy/.git"
+    echo "✅ 已就绪: luci-app-homeproxy"
+  fi
+fi
+
+# ---------------------------------------------------------
+# luci-app-zerotier（官方 OpenWrt luci 无此包，从 immortalwrt/luci 稀疏拉取）
+# ⚠ 必须将 Makefile 里的 `include ../../luci.mk` 改为 `include $(TOPDIR)/feeds/luci/luci.mk`
+# ---------------------------------------------------------
+if [ "$ADD_ZEROTIER_LUCI" = "true" ]; then
+  if [ "$USES_IMMORTAL_LUCI" = "true" ]; then
+    echo "⏭️ 跳过 clone luci-app-zerotier（immortalwrt/luci feed 已自带，避免重名包冲突）"
+  else
+    ZT_TMP="$(mktemp -d)/immortal-luci"
+    echo "--- sparse clone immortalwrt/luci applications/luci-app-zerotier ---"
+    if git clone --depth 1 --filter=blob:none --sparse -b master https://github.com/immortalwrt/luci "$ZT_TMP" 2>&1 | tail -3 \
+       && git -C "$ZT_TMP" sparse-checkout set applications/luci-app-zerotier \
+       && [ -f "$ZT_TMP/applications/luci-app-zerotier/Makefile" ]; then
+      rm -rf "$PKG_DIR/luci-app-zerotier"
+      cp -r "$ZT_TMP/applications/luci-app-zerotier" "$PKG_DIR/luci-app-zerotier"
+      sed -i 's|include \.\./\.\./luci\.mk|include $(TOPDIR)/feeds/luci/luci.mk|' "$PKG_DIR/luci-app-zerotier/Makefile"
+      if grep -q '\.\./\.\./luci\.mk' "$PKG_DIR/luci-app-zerotier/Makefile"; then
+        echo "::error::luci-app-zerotier Makefile 里的 ../../luci.mk 替换失败"
+        exit 1
+      fi
+      echo "✅ 已就绪: luci-app-zerotier（luci.mk 路径已修正）"
+    else
+      echo "::error::luci-app-zerotier 拉取失败"
+      rm -rf "$ZT_TMP"
+      exit 1
+    fi
+    rm -rf "$ZT_TMP"
+  fi
+fi
+
+# ---------------------------------------------------------
+# passwall2
+# ---------------------------------------------------------
+if [ "$ADD_PASSWALL2" = "true" ]; then
+  clone https://github.com/Openwrt-Passwall/openwrt-passwall2 "$PKG_DIR/openwrt-passwall2" main
+  clone https://github.com/xiaorouji/openwrt-passwall-packages "$PKG_DIR/openwrt-passwall-packages" main
+fi
+
+# ---------------------------------------------------------
+# openclash
+# ---------------------------------------------------------
+if [ "$ADD_OPENCLASH" = "true" ]; then
+  echo "::warning::OpenClash 会触发 Ruby/Rust 编译，耗时极长"
+  clone https://github.com/vernesong/OpenClash "$PKG_DIR/OpenClash" master
+  mv "$PKG_DIR/OpenClash/luci-app-openclash" "$PKG_DIR/luci-app-openclash" 2>/dev/null
+  rm -rf "$PKG_DIR/OpenClash"
+fi
+
+# ---------------------------------------------------------
+# mosdns
+# ---------------------------------------------------------
+if [ "$ADD_MOSDNS" = "true" ]; then
+  MD_TMP="$(mktemp -d)/mosdns"
+  if clone https://github.com/sbwml/luci-app-mosdns "$MD_TMP" v5 \
+     && [ -f "$MD_TMP/luci-app-mosdns/Makefile" ]; then
+    rm -rf "$PKG_DIR/luci-app-mosdns" "$PKG_DIR/geo2txt"
+    cp -r "$MD_TMP/luci-app-mosdns" "$PKG_DIR/"
+    if [ -f "$MD_TMP/geo2txt/Makefile" ]; then
+      cp -r "$MD_TMP/geo2txt" "$PKG_DIR/"
+      echo "✅ 已拷贝: geo2txt（luci-app-mosdns 依赖）"
+    fi
+    echo "✅ 已拷贝: luci-app-mosdns（本体用 feeds）"
+  else
+    echo "::error::luci-app-mosdns 拉取失败或结构变化"
+  fi
+  rm -rf "$MD_TMP"
+fi
+
+# --- lucky ---
+if [ "$ADD_LUCKY" = "true" ]; then
+  clone https://github.com/sirpdboy/luci-app-lucky "$PKG_DIR/luci-app-lucky" main
+fi
+
+# ---------------------------------------------------------
+# gecoosac（集客 AC 控制器，laipeng668 的 JS 增强版）
+# ---------------------------------------------------------
+if [ "$ADD_GECOOSAC" = "true" ]; then
+  GECO_TMP="$(mktemp -d)/gecoosac"
+  if clone https://github.com/laipeng668/luci-app-gecoosac "$GECO_TMP" main \
+     && [ -f "$GECO_TMP/gecoosac/Makefile" ] \
+     && [ -f "$GECO_TMP/luci-app-gecoosac/Makefile" ] \
+     && [ -f "$GECO_TMP/LICENSE" ]; then
+    rm -rf "$PKG_DIR/gecoosac" "$PKG_DIR/luci-app-gecoosac"
+    cp -r "$GECO_TMP/gecoosac" "$PKG_DIR/"
+    cp -r "$GECO_TMP/luci-app-gecoosac" "$PKG_DIR/"
+
+    cp -f "$GECO_TMP/LICENSE" "$PKG_DIR/gecoosac/LICENSE"
+    sed -i 's|\.\./LICENSE|$(CURDIR)/LICENSE|' "$PKG_DIR/gecoosac/Makefile"
+    if grep -q '\.\./LICENSE' "$PKG_DIR/gecoosac/Makefile"; then
+      echo "::error::gecoosac Makefile 里的 ../LICENSE 没替换成功，上游结构可能变了"
+      exit 1
+    fi
+
+    echo "   gecoosac 版本: $(grep -m1 '^PKG_VERSION' "$PKG_DIR/gecoosac/Makefile" 2>/dev/null)"
+  else
+    echo "::error::gecoosac 拉取失败或仓库结构变化（需要 gecoosac/ 与 luci-app-gecoosac/ 两个子目录）"
+    exit 1
+  fi
+  rm -rf "$GECO_TMP"
+fi
+
+# ---------------------------------------------------------
+# 校验：默认开启的插件必须拉到，否则 defconfig 会静默剔除
+# ---------------------------------------------------------
+if [ "$ADD_GECOOSAC" = "true" ]; then
+  for d in gecoosac luci-app-gecoosac; do
+    if [ ! -f "$PKG_DIR/$d/Makefile" ]; then
+      echo "::error::$d 未拉到，config 里的 =y 会被 defconfig 剔除"
+      exit 1
+    fi
+  done
+fi
+
+if [ "$USES_IMMORTAL_LUCI" != "true" ]; then
+  if [ "$ADD_HOMEPROXY" = "true" ] && [ ! -f "$PKG_DIR/luci-app-homeproxy/Makefile" ]; then
+    echo "::error::luci-app-homeproxy 未拉到"
+    exit 1
+  fi
+  if [ "$ADD_ZEROTIER_LUCI" = "true" ] && [ ! -f "$PKG_DIR/luci-app-zerotier/Makefile" ]; then
+    echo "::error::luci-app-zerotier 未拉到"
+    exit 1
+  fi
+fi
+
+echo "=========================================="
+echo "diy-part1.sh 完成"
+echo "=========================================="

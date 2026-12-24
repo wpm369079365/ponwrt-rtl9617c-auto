@@ -1,1 +1,140 @@
-IwojIGh0dHBzOi8vZ2l0aHViLmNvbS9QM1RFUlgvQWN0aW9ucy1PcGVuV3J0CiMKIyBGaWxlOiAuZ2l0aHViL3dvcmtmbG93cy91cGRhdGUtY2hlY2tlci55bWwKIyBEZXNjcmlwdGlvbjogU291cmNlIGNvZGUgdXBkYXRlIGNoZWNrZXLvvIjlj6rmj5DphpLvvIzkuI3oh6rliqjmnoTlu7rvvIkKIwojIENvcHlyaWdodCAoYykgMjAxOS0yMDI0IFAzVEVSWCA8aHR0cHM6Ly9wM3RlcnguY29tPgojCiMgVGhpcyBpcyBmcmVlIHNvZnR3YXJlLCBsaWNlbnNlZCB1bmRlciB0aGUgTUlUIExpY2Vuc2UuCiMgU2VlIC9MSUNFTlNFIGZvciBtb3JlIGluZm9ybWF0aW9uLgojCgpuYW1lOiBVcGRhdGUgQ2hlY2tlcgoKZW52OgogICMg6Lef6ZqP6buY6K6k5p6E5bu65rqQ56CBIGNyeXNpc3Rlci9ydGw5NjE3Yy1pbW1vcnRhbHdydO+8m+acieaWsOeahOaPkOS6pOaXtuWPquWPkeaPkOmGku+8jOS4jeiHquWKqOinpuWPkeaehOW7ugogIFJFUE9fVVJMOiBodHRwczovL2dpdGh1Yi5jb20vY3J5c2lzdGVyL3J0bDk2MTdjLWltbW9ydGFsd3J0CiAgUkVQT19CUkFOQ0g6IG1hc3RlcgoKb246CiAgd29ya2Zsb3dfZGlzcGF0Y2g6CiAgc2NoZWR1bGU6CiAgICAjIOavjyA2IOWwj+aXtuajgOafpeS4gOasoeOAgmNyb24g55SoIFVUQ++8jGAwICovNiAqICogKmAgPSBVVEMgMC82LzEyLzE4IOeCueOAggogICAgIyDimqAgc2NoZWR1bGUg5Y+q5Zyo6buY6K6k5YiG5pSv77yIbWFpbu+8ieS4iueahCB3b3JrZmxvdyDmlofku7bnlJ/mlYjjgIIKICAgIC0gY3JvbjogMCAqLzYgKiAqICoKCiMg5Y+RIHJlcG9zaXRvcnlfZGlzcGF0Y2gg6ZyA6KaBIGNvbnRlbnRzOiB3cml0Ze+8m+afpSBvcGVud3J0LWJ1aWxkZXIg55qE6L+Q6KGM54q25oCBCiMg6ZyA6KaBIGFjdGlvbnM6IHdyaXRl77yIUE9TVCBkaXNwYXRjaGVz77yJ5LiOIGFjdGlvbnM6IHJlYWTvvIjmn6Xov5DooYznirbmgIHvvInjgILlhbbkvZnmnYPpmZDkuIDlvovkuI3lvIDmlL7jgIIKcGVybWlzc2lvbnM6CiAgY29udGVudHM6IHdyaXRlCiAgYWN0aW9uczogd3JpdGUKCmpvYnM6CiAgY2hlY2s6CiAgICAjIOmSieeJiOacrOiAjOS4jeaYryB1YnVudHUtbGF0ZXN077yaCiAgICAjICAgdWJ1bnR1LWxhdGVzdCAyMDI2LTExIOi1t+ato+WcqOWIhyBVYnVudHUgMjYuMDTvvIjlrp7mtYvmn5DkuKogcnVuIOi3keWcqCAyNi4wNC4xIOS4iu+8ie+8jAogICAgIyAgIOiAjOS4pOS4que8luivkSB3b3JrZmxvdyDpkonnmoTmmK8gdWJ1bnR1LTI0LjA044CC6L+Z6YeM5Y+q55SoIGdpdCArIEFQSe+8jOmSieS9j+abtOWPr+aOp+OAggogICAgcnVucy1vbjogdWJ1bnR1LTI0LjA0CgogICAgc3RlcHM6CgogICAgLSBuYW1lOiBHZXQgQ29tbWl0IEhhc2gKICAgICAgaWQ6IGdldEhhc2gKICAgICAgcnVuOiB8CiAgICAgICAgZ2l0IGNsb25lIC0tZGVwdGggMSAkUkVQT19VUkwgLWIgJFJFUE9fQlJBTkNIIC4KICAgICAgICBIQVNIPSQoZ2l0IHJldi1wYXJzZSBIRUFEKQogICAgICAgIGVjaG8gImNvbW1pdEhhc2g9JEhBU0giID4+ICIkR0lUSFVCX09VVFBVVCIKICAgICAgICBlY2hvICJzaG9ydEhhc2g9JHtIQVNIOjA6OH0iID4+ICIkR0lUSFVCX09VVFBVVCIKICAgICAgICBlY2hvICLkuIrmuLggJFJFUE9fQlJBTkNIID0gJEhBU0giCiAgICAgICAgIyDmi7/kuIDkuIvmj5DkuqTmkZjopoHvvIzlhpnov5sgU3VtbWFyeSDmlrnkvr/liKTmlq3ov5nmrKHmm7TmlrDlgLzkuI3lgLzlvpfot58KICAgICAgICBlY2hvICJzdWJqZWN0PSQoZ2l0IGxvZyAtMSAtLXByZXR0eT0lcykiID4+ICIkR0lUSFVCX09VVFBVVCIKICAgICAgICBlY2hvICJkYXRlPSQoZ2l0IGxvZyAtMSAtLXByZXR0eT0lY0kpIiA+PiAiJEdJVEhVQl9PVVRQVVQiCgogICAgLSBuYW1lOiBDb21wYXJlIENvbW1pdCBIYXNoCiAgICAgIGlkOiBjYWNoZUhhc2gKICAgICAgIyB2NSA9IE5vZGUgMjQg6L+Q6KGM5pe244CCdjQg5pivIE5vZGUgMjDvvIzlt7LooqsgR2l0SHViIOW8g+eUqOW5tuW8uuWItumZjee6p+aJp+ihjCArIOWRiuitpuOAggogICAgICB1c2VzOiBhY3Rpb25zL2NhY2hlQHY1CiAgICAgIHdpdGg6CiAgICAgICAgcGF0aDogLmNvbW1pdEhhc2gKICAgICAgICBrZXk6IGNvbW1pdEhhc2hfJHt7IHN0ZXBzLmdldEhhc2gub3V0cHV0cy5jb21taXRIYXNoIH19CgogICAgIyDku5PlupPlt7LmlLbmlZvkuLrljZXliIbmlK8gbWFpbiArIOS4gOWllyBzbGltIOaPkuS7tu+8iGhvbWVwcm94eS9LTVMvT3Blbkxpc3QvREROUy9NYW9GYW7vvInvvIwKICAgICMg6YWN572u5ZKM5o+S5Lu26YO95ZyoIG1haW4g5LiK77yMZGlzcGF0Y2gg6Kem5Y+R55qEIG9wZW53cnQtYnVpbGRlci55bWwg5Lya55u05o6l55So6L+Z5aWX6YWN572u77yMCiAgICAjIOS4jeWGjeaciei/h+WOu+OAjOaJk+mUmeWIhuaUr+S6p+WHuuaXoOaPkuS7tuWbuuS7tuOAjeeahOmXrumimOOAggogICAgIyDmo4DmtYvliLDmlrDmj5DkuqQg4oaSIOiHquWKqCBkaXNwYXRjaCDmnoTlu7rvvIjluKbmkp7ovabkv53miqTvvInjgIIKICAgIC0gbmFtZTogU2F2ZSBOZXcgQ29tbWl0IEhhc2gKICAgICAgaWY6IHN0ZXBzLmNhY2hlSGFzaC5vdXRwdXRzLmNhY2hlLWhpdCAhPSAndHJ1ZScKICAgICAgZW52OgogICAgICAgIENPTU1JVF9IQVNIOiAke3sgc3RlcHMuZ2V0SGFzaC5vdXRwdXRzLmNvbW1pdEhhc2ggfX0KICAgICAgcnVuOiB8CiAgICAgICAgZWNobyAiJHtDT01NSVRfSEFTSH0iIHwgdGVlIC5jb21taXRIYXNoCgogICAgLSBuYW1lOiBEaXNwYXRjaCBidWlsZAogICAgICBpZDogZGlzcGF0Y2gKICAgICAgaWY6IHN0ZXBzLmNhY2hlSGFzaC5vdXRwdXRzLmNhY2hlLWhpdCAhPSAndHJ1ZScKICAgICAgZW52OgogICAgICAgIEdIX1RPS0VOOiAke3sgc2VjcmV0cy5HSVRIVUJfVE9LRU4gfX0KICAgICAgcnVuOiB8CiAgICAgICAgIyDmkp7ovabkv53miqTvvJrlt7LmnInmnoTlu7rlnKjot5Ev5o6S6Zif5pe26Lez6L+H77yM6YG/5YWN5ZCM5pe257yW5Lik5Liq55m954OnIEFjdGlvbnMg5pe26ZW/44CCCiAgICAgICAgIyDmraPlnKjot5HnmoTpgqPkuKrlt7Lnu48gY2xvbmUg5LqG5LiK5ri45pyA5paw5rqQ56CB77yM5pysIGNvbW1pdCDlt7Looqvopobnm5bjgIIKICAgICAgICBSVU5OSU5HPSQoZ2ggYXBpICJyZXBvcy8ke3sgZ2l0aHViLnJlcG9zaXRvcnkgfX0vYWN0aW9ucy93b3JrZmxvd3Mvb3BlbndydC1idWlsZGVyLnltbC9ydW5zP3N0YXR1cz1pbl9wcm9ncmVzcyZwZXJfcGFnZT0xIiAtLWpxICcudG90YWxfY291bnQnIDI+L2Rldi9udWxsIHx8IGVjaG8gMCkKICAgICAgICBRVUVVRUQ9JChnaCBhcGkgInJlcG9zLyR7eyBnaXRodWIucmVwb3NpdG9yeSB9fS9hY3Rpb25zL3dvcmtmbG93cy9vcGVud3J0LWJ1aWxkZXIueW1sL3J1bnM/c3RhdHVzPXF1ZXVlZCZwZXJfcGFnZT0xIiAtLWpxICcudG90YWxfY291bnQnIDI+L2Rldi9udWxsIHx8IGVjaG8gMCkKICAgICAgICBUT1RBTD0kKChSVU5OSU5HICsgUVVFVUVEKSkKICAgICAgICBpZiBbICIkVE9UQUwiIC1ndCAwIF07IHRoZW4KICAgICAgICAgIGVjaG8gImRpc3BhdGNoZWQ9ZmFsc2UiID4+ICIkR0lUSFVCX09VVFBVVCIKICAgICAgICAgIGVjaG8gIjo6d2FybmluZzo65bey5pyJICRUT1RBTCDkuKrmnoTlu7rlnKjov5vooYzkuK0v5o6S6Zif77yM6Lez6L+H5pys5qyh6Ieq5Yqo6Kem5Y+R77yI5q2j5Zyo6LeR55qE5p6E5bu65bey5L2/55So5LiK5ri45pyA5paw5rqQ56CB77yJIgogICAgICAgICAgZXhpdCAwCiAgICAgICAgZmkKICAgICAgICBnaCBhcGkgLS1tZXRob2QgUE9TVCBcCiAgICAgICAgICAtSCAiQWNjZXB0OiBhcHBsaWNhdGlvbi92bmQuZ2l0aHViK2pzb24iIFwKICAgICAgICAgICJyZXBvcy8ke3sgZ2l0aHViLnJlcG9zaXRvcnkgfX0vYWN0aW9ucy93b3JrZmxvd3Mvb3BlbndydC1idWlsZGVyLnltbC9kaXNwYXRjaGVzIiBcCiAgICAgICAgICAtZiByZWY9bWFpbgogICAgICAgIGVjaG8gImRpc3BhdGNoZWQ9dHJ1ZSIgPj4gIiRHSVRIVUJfT1VUUFVUIgogICAgICAgIGVjaG8gIjo6bm90aWNlOjrlt7Loh6rliqjop6blj5EgUlRMOTYxN0MgT3BlbldydCBCdWlsZGVy77yIQVNJQyDmnLrlnovvvIxzbGltIOaPkuS7tue7hOWQiO+8iSIKCiAgICAtIG5hbWU6IFJlcG9ydCB1cGRhdGUKICAgICAgaWY6IHN0ZXBzLmNhY2hlSGFzaC5vdXRwdXRzLmNhY2hlLWhpdCAhPSAndHJ1ZScKICAgICAgIyDmj5DkuqTmoIfpopjnlLHnrKzkuInmlrnku5PlupPmjqfliLbvvIzlj6/og73lkKvlj43lvJXlj7cgLyAkIC8g5byV5Y+344CCCiAgICAgICMg5LiA5b6L6YCa6L+HIGVudiDkvKDlhaXvvIznu53kuI3og73nm7TmjqXlsZXlvIDov5sgcnVuIOeahOiEmuacrOato+aWh+mHjOOAggogICAgICBlbnY6CiAgICAgICAgQ09NTUlUX0hBU0g6ICR7eyBzdGVwcy5nZXRIYXNoLm91dHB1dHMuY29tbWl0SGFzaCB9fQogICAgICAgIFNIT1JUX0hBU0g6ICR7eyBzdGVwcy5nZXRIYXNoLm91dHB1dHMuc2hvcnRIYXNoIH19CiAgICAgICAgQ09NTUlUX0RBVEU6ICR7eyBzdGVwcy5nZXRIYXNoLm91dHB1dHMuZGF0ZSB9fQogICAgICAgIENPTU1JVF9TVUJKRUNUOiAke3sgc3RlcHMuZ2V0SGFzaC5vdXRwdXRzLnN1YmplY3QgfX0KICAgICAgICBESVNQQVRDSEVEOiAke3sgc3RlcHMuZGlzcGF0Y2gub3V0cHV0cy5kaXNwYXRjaGVkIH19CiAgICAgIHJ1bjogfAogICAgICAgIHsKICAgICAgICAgIGVjaG8gIiMjIOKaoO+4jyBSVEw5NjE3QyBPcGVuV3J0IOS4iua4uOacieaWsOeahOaPkOS6pCIKICAgICAgICAgIGVjaG8gIiIKICAgICAgICAgIGVjaG8gInwg6aG5IHwg5YC8IHwiCiAgICAgICAgICBlY2hvICJ8IC0tLSB8IC0tLSB8IgogICAgICAgICAgZWNobyAifCDkuIrmuLggfCBcYCR7UkVQT19VUkx9XGAgLyBcYCR7UkVQT19CUkFOQ0h9XGAgfCIKICAgICAgICAgIGVjaG8gInwg5paw5o+Q5LqkIHwgXGAke0NPTU1JVF9IQVNIfVxgIHwiCiAgICAgICAgICBlY2hvICJ8IOaPkOS6pOaXtumXtCB8IFxgJHtDT01NSVRfREFURX1cYCB8IgogICAgICAgICAgZWNobyAifCDmkZjopoEgfCAke0NPTU1JVF9TVUJKRUNULy98L1xcfH0gfCIKICAgICAgICAgIGVjaG8gIiIKICAgICAgICAgIGlmIFsgIiRESVNQQVRDSEVEIiA9ICJ0cnVlIiBdOyB0aGVuCiAgICAgICAgICAgIGVjaG8gIuKchSDlt7Loh6rliqjop6blj5EgW1JUTDk2MTdDIE9wZW5XcnQgQnVpbGRlcl0oLi4vLi4vYWN0aW9ucy93b3JrZmxvd3Mvb3BlbndydC1idWlsZGVyLnltbCkg5p6E5bu6IEFTSUMg5Zu65Lu244CCIgogICAgICAgICAgZWxzZQogICAgICAgICAgICBlY2hvICLij63vuI8g5bey5pyJ5p6E5bu65Zyo6L+b6KGM5Lit77yM5pys5qyh6Lez6L+H6Ieq5Yqo6Kem5Y+R77yI5q2j5Zyo6LeR55qE5p6E5bu65bey5L2/55So5LiK5ri45pyA5paw5rqQ56CB77yJ44CCIgogICAgICAgICAgZmkKICAgICAgICAgIGVjaG8gIiIKICAgICAgICAgIGVjaG8gIuWmguaehOW7uuWksei0peaIlumcgOaNouacuuWei++8jOWPr+aJi+WKqOinpuWPke+8miIKICAgICAgICAgIGVjaG8gIiIKICAgICAgICAgIGVjaG8gIi0gW1JUTDk2MTdDIE9wZW5XcnQgQnVpbGRlcl0oLi4vLi4vYWN0aW9ucy93b3JrZmxvd3Mvb3BlbndydC1idWlsZGVyLnltbCkg4oCUIOmAieacuuWei+e8luivkSIKICAgICAgICAgIGVjaG8gIi0gW1Rvb2xjaGFpbiBCdWlsZGVyXSguLi8uLi9hY3Rpb25zL3dvcmtmbG93cy90b29sY2hhaW4tYnVpbGRlci55bWwpIOKAlCDkuIrmuLjmjaLkuoblt6Xlhbfpk77niYjmnKzml7blhYjnvJblt6Xlhbfpk74iCiAgICAgICAgfSA+PiAiJEdJVEhVQl9TVEVQX1NVTU1BUlkiCgogICAgICAgIGVjaG8gIjo6d2FybmluZyB0aXRsZT1SVEw5NjE3QyDkuIrmuLjmnInmm7TmlrA6OuaWsOaPkOS6pCAke1NIT1JUX0hBU0h9IOKAlCAke0NPTU1JVF9TVUJKRUNUfe+8iOiHquWKqOinpuWPkT0ke0RJU1BBVENIRUR977yJ44CCIgoKICAgIC0gbmFtZTogUmVwb3J0IG5vIGNoYW5nZQogICAgICBpZjogc3RlcHMuY2FjaGVIYXNoLm91dHB1dHMuY2FjaGUtaGl0ID09ICd0cnVlJwogICAgICBlbnY6CiAgICAgICAgQ09NTUlUX0hBU0g6ICR7eyBzdGVwcy5nZXRIYXNoLm91dHB1dHMuY29tbWl0SGFzaCB9fQogICAgICBydW46IHwKICAgICAgICB7CiAgICAgICAgICBlY2hvICIjIyDinIUg5LiK5ri45peg5Y+Y5YyWIgogICAgICAgICAgZWNobyAiIgogICAgICAgICAgZWNobyAiXGAke0NPTU1JVF9IQVNIfVxgIOW3sue7j+aehOW7uui/h++8jOi3s+i/h+OAgiIKICAgICAgICB9ID4+ICIkR0lUSFVCX1NURVBfU1VNTUFSWSIK
+#
+# https://github.com/P3TERX/Actions-OpenWrt
+#
+# File: .github/workflows/update-checker.yml
+# Description: Source code update checker（只提醒，不自动构建）
+#
+# Copyright (c) 2019-2024 P3TERX <https://p3terx.com>
+#
+# This is free software, licensed under the MIT License.
+# See /LICENSE for more information.
+#
+
+name: Update Checker
+
+env:
+  # 跟随默认构建源码 crysister/rtl9617c-immortalwrt；有新的提交时只发提醒，不自动触发构建
+  REPO_URL: https://github.com/crysister/rtl9617c-immortalwrt
+  REPO_BRANCH: master
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 每 6 小时检查一次。cron 用 UTC，`0 */6 * * *` = UTC 0/6/12/18 点。
+    # ⚠ schedule 只在默认分支（main）上的 workflow 文件生效。
+    - cron: 0 */6 * * *
+
+# 发 repository_dispatch 需要 contents: write；查 openwrt-builder 的运行状态
+# 需要 actions: write（POST dispatches）与 actions: read（查运行状态）。其余权限一律不开放。
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  check:
+    # 钉版本而不是 ubuntu-latest：
+    #   ubuntu-latest 2026-11 起正在切 Ubuntu 26.04（实测某个 run 跑在 26.04.1 上），
+    #   而两个编译 workflow 钉的是 ubuntu-24.04。这里只用 git + API，钉住更可控。
+    runs-on: ubuntu-24.04
+
+    steps:
+
+    - name: Get Commit Hash
+      id: getHash
+      run: |
+        git clone --depth 1 $REPO_URL -b $REPO_BRANCH .
+        HASH=$(git rev-parse HEAD)
+        echo "commitHash=$HASH" >> "$GITHUB_OUTPUT"
+        echo "shortHash=${HASH:0:8}" >> "$GITHUB_OUTPUT"
+        echo "上游 $REPO_BRANCH = $HASH"
+        # 拿一下提交摘要，写进 Summary 方便判断这次更新值不值得跟
+        echo "subject=$(git log -1 --pretty=%s)" >> "$GITHUB_OUTPUT"
+        echo "date=$(git log -1 --pretty=%cI)" >> "$GITHUB_OUTPUT"
+
+    - name: Compare Commit Hash
+      id: cacheHash
+      # v5 = Node 24 运行时。v4 是 Node 20，已被 GitHub 弃用并强制降级执行 + 告警。
+      uses: actions/cache@v5
+      with:
+        path: .commitHash
+        key: commitHash_${{ steps.getHash.outputs.commitHash }}
+
+    # 仓库已收敛为单分支 main + 一套 slim 插件（homeproxy/KMS/OpenList/DDNS/MaoFan），
+    # 配置和插件都在 main 上，dispatch 触发的 openwrt-builder.yml 会直接用这套配置，
+    # 不再有过去「打错分支产出无插件固件」的问题。
+    # 检测到新提交 → 自动 dispatch 构建（带撞车保护）。
+    - name: Save New Commit Hash
+      if: steps.cacheHash.outputs.cache-hit != 'true'
+      env:
+        COMMIT_HASH: ${{ steps.getHash.outputs.commitHash }}
+      run: |
+        echo "${COMMIT_HASH}" | tee .commitHash
+
+    - name: Dispatch build
+      id: dispatch
+      if: steps.cacheHash.outputs.cache-hit != 'true'
+      env:
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      run: |
+        # 撞车保护：已有构建在跑/排队时跳过，避免同时编两个白烧 Actions 时长。
+        # 正在跑的那个已经 clone 了上游最新源码，本 commit 已被覆盖。
+        RUNNING=$(gh api "repos/${{ github.repository }}/actions/workflows/openwrt-builder.yml/runs?status=in_progress&per_page=1" --jq '.total_count' 2>/dev/null || echo 0)
+        QUEUED=$(gh api "repos/${{ github.repository }}/actions/workflows/openwrt-builder.yml/runs?status=queued&per_page=1" --jq '.total_count' 2>/dev/null || echo 0)
+        TOTAL=$((RUNNING + QUEUED))
+        if [ "$TOTAL" -gt 0 ]; then
+          echo "dispatched=false" >> "$GITHUB_OUTPUT"
+          echo "::warning::已有 $TOTAL 个构建在进行中/排队，跳过本次自动触发（正在跑的构建已使用上游最新源码）"
+          exit 0
+        fi
+        gh api --method POST \
+          -H "Accept: application/vnd.github+json" \
+          "repos/${{ github.repository }}/actions/workflows/openwrt-builder.yml/dispatches" \
+          -f ref=main
+        echo "dispatched=true" >> "$GITHUB_OUTPUT"
+        echo "::notice::已自动触发 RTL9617C OpenWrt Builder（ASIC 机型，slim 插件组合）"
+
+    - name: Report update
+      if: steps.cacheHash.outputs.cache-hit != 'true'
+      # 提交标题由第三方仓库控制，可能含反引号 / $ / 引号。
+      # 一律通过 env 传入，绝不能直接展开进 run 的脚本正文里。
+      env:
+        COMMIT_HASH: ${{ steps.getHash.outputs.commitHash }}
+        SHORT_HASH: ${{ steps.getHash.outputs.shortHash }}
+        COMMIT_DATE: ${{ steps.getHash.outputs.date }}
+        COMMIT_SUBJECT: ${{ steps.getHash.outputs.subject }}
+        DISPATCHED: ${{ steps.dispatch.outputs.dispatched }}
+      run: |
+        {
+          echo "## ⚠️ RTL9617C OpenWrt 上游有新的提交"
+          echo ""
+          echo "| 项 | 值 |"
+          echo "| --- | --- |"
+          echo "| 上游 | \`${REPO_URL}\` / \`${REPO_BRANCH}\` |"
+          echo "| 新提交 | \`${COMMIT_HASH}\` |"
+          echo "| 提交时间 | \`${COMMIT_DATE}\` |"
+          echo "| 摘要 | ${COMMIT_SUBJECT//|/\\|} |"
+          echo ""
+          if [ "$DISPATCHED" = "true" ]; then
+            echo "✅ 已自动触发 [RTL9617C OpenWrt Builder](../../actions/workflows/openwrt-builder.yml) 构建 ASIC 固件。"
+          else
+            echo "⏭️ 已有构建在进行中，本次跳过自动触发（正在跑的构建已使用上游最新源码）。"
+          fi
+          echo ""
+          echo "如构建失败或需换机型，可手动触发："
+          echo ""
+          echo "- [RTL9617C OpenWrt Builder](../../actions/workflows/openwrt-builder.yml) — 选机型编译"
+          echo "- [Toolchain Builder](../../actions/workflows/toolchain-builder.yml) — 上游换了工具链版本时先编工具链"
+        } >> "$GITHUB_STEP_SUMMARY"
+
+        echo "::warning title=RTL9617C 上游有更新::新提交 ${SHORT_HASH} — ${COMMIT_SUBJECT}（自动触发=${DISPATCHED}）。"
+
+    - name: Report no change
+      if: steps.cacheHash.outputs.cache-hit == 'true'
+      env:
+        COMMIT_HASH: ${{ steps.getHash.outputs.commitHash }}
+      run: |
+        {
+          echo "## ✅ 上游无变化"
+          echo ""
+          echo "\`${COMMIT_HASH}\` 已经构建过，跳过。"
+        } >> "$GITHUB_STEP_SUMMARY"
