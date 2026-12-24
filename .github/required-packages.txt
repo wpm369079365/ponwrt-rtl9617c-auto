@@ -63,10 +63,12 @@ kmod-sound-core
 kmod-rtl9617c-fxs
 rtl9617c-fxs-tools
 luci-app-rtl9617c-fxs
+luci-i18n-rtl9617c-fxs-zh-cn
 rtl9617c-fxs-h248
 
-# IPTV v2 组播融合套件（2026-12-24 恢复）
+# IPTV v2 组播融合套件（2026-12-24 恢复；中文语言包必须进固件，否则菜单显示英文）
 luci-app-rtl9617c-iptv-v2
+luci-i18n-rtl9617c-iptv-v2-zh-cn
 
 # 防撞车：不应出现的包
 # 注意：audio-support / kmod-sound-core 是通用底层包，可能被其它包依赖，

@@ -63,18 +63,15 @@ jobs:
     # 配置和插件都在 main 上，dispatch 触发的 openwrt-builder.yml 会直接用这套配置，
     # 不再有过去「打错分支产出无插件固件」的问题。
     # 检测到新提交 → 自动 dispatch 构建（带撞车保护）。
-    - name: Save New Commit Hash
-      if: steps.cacheHash.outputs.cache-hit != 'true'
-      env:
-        COMMIT_HASH: ${{ steps.getHash.outputs.commitHash }}
-      run: |
-        echo "${COMMIT_HASH}" | tee .commitHash
-
     - name: Dispatch build
       id: dispatch
       if: steps.cacheHash.outputs.cache-hit != 'true'
       env:
-        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        # ⚠ 不能用 secrets.GITHUB_TOKEN 来调 workflow_dispatch：
+        #   为防止递归，GitHub 不允许 GITHUB_TOKEN 触发的 workflow_dispatch 产生新的 run
+        #   （API 返回成功但不会真的建 run，表现为「自动构建从未触发」）。
+        #   这里用 repo secret BUILD_PAT（个人经典 PAT，repo + workflow 权限）。
+        GH_TOKEN: ${{ secrets.BUILD_PAT || secrets.GITHUB_TOKEN }}
       run: |
         # 撞车保护：已有构建在跑/排队时跳过，避免同时编两个白烧 Actions 时长。
         # 正在跑的那个已经 clone 了上游最新源码，本 commit 已被覆盖。
@@ -90,8 +87,34 @@ jobs:
           -H "Accept: application/vnd.github+json" \
           "repos/${{ github.repository }}/actions/workflows/openwrt-builder.yml/dispatches" \
           -f ref=main
+        # 确认新 run 真的创建出来了（GITHUB_TOKEN 触发时 API 也返回 204，但不建 run）
+        NEW_RUN=""
+        for i in 1 2 3 4 5 6; do
+          sleep 5
+          NEW_RUN=$(gh api "repos/${{ github.repository }}/actions/workflows/openwrt-builder.yml/runs?per_page=1" --jq '.workflow_runs[0].id // empty' 2>/dev/null || true)
+          CREATED=$(gh api "repos/${{ github.repository }}/actions/runs/${NEW_RUN}" --jq '.created_at' 2>/dev/null || true)
+          echo "检查新 run: ${NEW_RUN} created_at=${CREATED}"
+          if [ -n "$NEW_RUN" ] && [ -n "$CREATED" ] && [ $(( $(date +%s) - $(date -d "$CREATED" +%s) )) -lt 120 ]; then
+            break
+          fi
+          NEW_RUN=""
+        done
+        if [ -z "$NEW_RUN" ]; then
+          echo "::error::dispatch 调用成功但 30 秒内没有新 run 创建——检查 secrets.BUILD_PAT 是否配置且有效（GITHUB_TOKEN 无法触发 workflow_dispatch）"
+          exit 1
+        fi
+        echo "✅ 新构建 run: ${NEW_RUN}"
         echo "dispatched=true" >> "$GITHUB_OUTPUT"
-        echo "::notice::已自动触发 RTL9617C OpenWrt Builder（ASIC 机型，slim 插件组合）"
+        echo "::notice::已自动触发 RTL9617C OpenWrt Builder（默认机型 youhua_pt1570_h10_ct_2p5g，slim 插件组合）"
+
+    - name: Save New Commit Hash
+      # 只有 dispatch 成功（或已有构建在跑覆盖了该 commit）才记录 hash，
+      # 否则下次检测到同一 commit 时还会重试。
+      if: steps.cacheHash.outputs.cache-hit != 'true' && steps.dispatch.outcome == 'success'
+      env:
+        COMMIT_HASH: ${{ steps.getHash.outputs.commitHash }}
+      run: |
+        echo "${COMMIT_HASH}" | tee .commitHash
 
     - name: Report update
       if: steps.cacheHash.outputs.cache-hit != 'true'
@@ -115,7 +138,7 @@ jobs:
           echo "| 摘要 | ${COMMIT_SUBJECT//|/\\|} |"
           echo ""
           if [ "$DISPATCHED" = "true" ]; then
-            echo "✅ 已自动触发 [RTL9617C OpenWrt Builder](../../actions/workflows/openwrt-builder.yml) 构建 ASIC 固件。"
+            echo "✅ 已自动触发 [RTL9617C OpenWrt Builder](../../actions/workflows/openwrt-builder.yml) 构建默认机型（youhua_pt1570_h10_ct_2p5g）固件。"
           else
             echo "⏭️ 已有构建在进行中，本次跳过自动触发（正在跑的构建已使用上游最新源码）。"
           fi

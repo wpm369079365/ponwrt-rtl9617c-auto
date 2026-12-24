@@ -2,7 +2,7 @@
 # 上游 crysister/rtl9617c-immortalwrt 的 GitHub Actions 编译流水线（独立构建仓库适配版）。
 # 插件组合与上游保持一致；仅保留本仓库必需的结构适配：
 #   - 先 clone 上游源码（上游原版直接在源码仓库内运行，不需要 clone）
-#   - 默认机型 tianyi_tyfza1_4ge_asic（用户设备为 ASIC 版）
+#   - 默认机型 youhua_pt1570_h10_ct_2p5g（用户当前在用的 PT1570-H10-CT；其它机型可在下拉里选）
 #   - 修复 Release 清理步骤误删刚发布 tag 的问题
 #
 # This is free software, licensed under the MIT License.
@@ -37,7 +37,7 @@ on:
       profile:
         description: '机型（常用机型直接选；all=全部机型）'
         required: true
-        default: 'tianyi_tyfza1_4ge_asic'
+        default: 'youhua_pt1570_h10_ct_2p5g'
         type: choice
         options:
           # ---- rtl9617c ----
@@ -112,7 +112,7 @@ env:
 
   SOC: ${{ github.event.inputs.soc || 'rtl9617c' }}
   # 机型：下拉选择优先，profile_custom 填了则覆盖（用于 all 之外的临时机型）
-  PROFILE: ${{ github.event.inputs.profile_custom || github.event.inputs.profile || 'tianyi_tyfza1_4ge_asic' }}
+  PROFILE: ${{ github.event.inputs.profile_custom || github.event.inputs.profile || 'youhua_pt1570_h10_ct_2p5g' }}
   CONFIG_NAME: ${{ github.event.inputs.config_file || 'auto' }}
 
   UPLOAD_BIN_DIR: false

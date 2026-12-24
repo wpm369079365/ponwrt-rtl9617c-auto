@@ -8,7 +8,7 @@ Realtek **RTL9617C（Taurus）** 光猫多机型固件定制构建（按芯片�
 - **DNS/DHCP**：显式启用普通 `dnsmasq`（DNS + DHCPv4），DHCPv6/RA 由 `odhcpd-ipv6only` 提供 —— 缺 dnsmasq 会导致客户端无法自动获取 IP
 - **光猫原生功能全部保留**：PON / PE / QoS-v2 / **FXS 电话口（H.248）** / **IPTV v2 组播套件**（FTTR 保持不装）
 - 已移除：frpc / zerotier / upnp / filebrowser / OpenClash / honk / gecoosac / pkg-installer / 温度挂件
-- **默认机型：`tianyi_tyfza1_4ge_asic`**（Actions 下拉可选任意机型，含 PT1500 / PT1570 / TYFZA1 / TYFCA1 系列；`all` = 全部一起编）
+- **默认机型：`youhua_pt1570_h10_ct_2p5g`**（Actions 下拉可选任意机型，含 PT1500 / PT1570 / TYFZA1 / TYFCA1 系列；`all` = 全部一起编）
 
 ---
 

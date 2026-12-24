@@ -4,9 +4,11 @@
 # File name: diy-part2.sh
 # Description: RTL9617C OpenWrt DIY script part 2（在 .config 加载之后运行，cwd = openwrt 根目录）
 #
-#   1) 时区 Asia/Shanghai (CST-8)
+#   1) 时区 Asia/Shanghai (CST-8)；默认主机名 Mr.W
 #   2) 校验 files/ 已正确合并（MaoFan uci-defaults / IPTV 列表），并校验 IPTV 列表内容
 #   3) QoS 插件显示名去 V2 后缀（智能硬件流控 v2 -> 智能硬件流控）
+#      IPTV v2 插件显示名改为 "IPTV 组播"
+#      MaoFan 仪表盘顶部型号名 -> Mr.W
 #   4) rust bootstrap LLVM CI 404 修复
 #
 # 本仓库原则：**除下面这几项，其余全部保持 ponwrt 上游默认**。
@@ -33,6 +35,18 @@ if [ -f "$CFG" ]; then
   sed -i "s/option timezone.*/option timezone 'CST-8'/" "$CFG"
   sed -i "s/option zonename.*/option zonename 'Asia\/Shanghai'/" "$CFG"
   echo "✅ config_generate 默认时区 -> CST-8 / Asia/Shanghai"
+
+  # 默认主机名 ImmortalWrt -> Mr.W
+  # LuCI <title> 浏览器标签、bootstrap/其它主题顶部品牌都读 system.@system[0].hostname
+  if grep -q "hostname='ImmortalWrt'" "$CFG"; then
+    sed -i "s/hostname='ImmortalWrt'/hostname='Mr.W'/" "$CFG"
+    echo "✅ config_generate 默认主机名 -> Mr.W"
+  elif grep -q "hostname='OpenWrt'" "$CFG"; then
+    sed -i "s/hostname='OpenWrt'/hostname='Mr.W'/" "$CFG"
+    echo "✅ config_generate 默认主机名 -> Mr.W"
+  else
+    echo "::warning::config_generate 未找到 hostname='ImmortalWrt'/'OpenWrt' 默认值，主机名保持上游默认"
+  fi
 else
   echo "::warning::未找到 $CFG，跳过默认值修改"
 fi
@@ -56,9 +70,11 @@ if ! grep -q 'mediaurlbase' files/etc/uci-defaults/99-maofan-default; then
 fi
 echo "✅ files/ 已合并: $(find files -type f | sort | tr '\n' ' ')"
 
-# IPTV 列表校验：首行必须是 #EXTM3U
+# IPTV 列表校验：首行必须以 #EXTM3U 开头
+# ⚠ 2026-12-24 踩坑：用 [ "$(head -1)" = "#EXTM3U" ] 精确相等，而列表首行带扩展属性
+#   `#EXTM3U x-tvg-url="..."`，被误判为损坏导致构建失败（run 51606014687）。
 IPTV="files/www/iptv.m3u8"
-if [ "$(head -n 1 "$IPTV")" = "#EXTM3U" ]; then
+if grep -q '^#EXTM3U' "$IPTV"; then
   echo "✅ IPTV 列表已带入: /www/iptv.m3u8 ($(grep -c '^#EXTINF' "$IPTV") 个频道, $(wc -c < "$IPTV") 字节)"
 else
   echo "::error::$IPTV 首行不是 #EXTM3U，文件可能损坏"
@@ -83,6 +99,44 @@ if [ -n "$QOS_PO" ]; then
   echo "✅ QoS 显示名已去 V2 后缀: $QOS_PO"
 else
   echo "::warning::未找到 qos-v2 的 zh_Hans 语言包，界面名称保持默认（智能硬件流控 v2）"
+fi
+
+# ---------------------------------------------------------
+# 3b. IPTV v2 界面名称改为 "IPTV 组播"（2026-12-24 用户要求）
+#     做法同 QoS：包名/目录仍是 luci-app-rtl9617c-iptv-v2，只改 zh_Hans 的 msgstr。
+#     Makefile 的 luci-i18n-rtl9617c-iptv-v2-zh-cn 用 po2lmo 从 po/zh_Hans 生成 .lmo，
+#     改完 diy-part2 后编译时自动生效。
+# ---------------------------------------------------------
+IPTV_PO="$(find feeds -path '*luci-app-rtl9617c-iptv-v2*' -name 'rtl9617c-iptv-v2.po' -path '*zh_Hans*' 2>/dev/null | head -n1)"
+if [ -n "$IPTV_PO" ]; then
+  sed -i 's/msgstr "IPTV v2 融合"/msgstr "IPTV 组播"/' "$IPTV_PO"
+  sed -i 's/msgstr "IPTV v2 硬件融合控制台"/msgstr "IPTV 组播控制台"/' "$IPTV_PO"
+  if grep -q 'msgstr "IPTV 组播"' "$IPTV_PO"; then
+    echo "✅ IPTV 界面名称已改为 IPTV 组播: $IPTV_PO"
+  else
+    echo "::warning::IPTV po 未匹配到 msgstr \"IPTV v2 融合\"（上游文案可能已变），界面名称保持默认"
+  fi
+else
+  echo "::warning::未找到 iptv-v2 的 zh_Hans 语言包，界面名称保持默认（IPTV v2 融合）"
+fi
+
+# ---------------------------------------------------------
+# 3c. MaoFan 仪表盘顶部型号名 -> Mr.W（2026-12-24 用户要求）
+#     dashboard.js 原先显示 ubus board.model（如 OpenWrt / 设备型号），
+#     覆盖为 brand_title 同款 Mr.W，保持全站品牌一致。
+#     该包由 diy-part1.sh 注入到 package/custom/luci-app-maofan。
+# ---------------------------------------------------------
+MAOFAN_DASH="package/custom/luci-app-maofan/htdocs/luci-static/resources/maofan/dashboard.js"
+if [ -f "$MAOFAN_DASH" ]; then
+  sed -i "s/'mf-model', 'OpenWrt'/'mf-model', 'Mr.W'/" "$MAOFAN_DASH"
+  sed -i "s/var modelName = (s.board && s.board.model) || 'OpenWrt';/var modelName = 'Mr.W';/" "$MAOFAN_DASH"
+  if grep -q "'mf-model', 'Mr.W'" "$MAOFAN_DASH" && grep -q "var modelName = 'Mr.W';" "$MAOFAN_DASH"; then
+    echo "✅ MaoFan 仪表盘型号名 -> Mr.W"
+  else
+    echo "::warning::MaoFan dashboard.js 未匹配到型号名语句（上游可能改版），保持默认"
+  fi
+else
+  echo "::warning::未找到 $MAOFAN_DASH，跳过型号名修改"
 fi
 
 # ---------------------------------------------------------
