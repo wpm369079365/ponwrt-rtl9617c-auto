@@ -1,5 +1,5 @@
-# 精简固件 defconfig 后必须为 =y 的包（2026-12-26 更新）
-# 第三方插件白名单：仅 BeeconMini 自组网 AC（bxplug）
+# 精简固件 defconfig 后必须为 =y 的包（2026-12-24 更新）
+# 第三方插件白名单：homeproxy / KMS(vlmcsd) / openlist / ddns
 # 光猫原生：PON / PE / QoS-v2 / FXS 语音 / 组播 IPTV
 #   （2026-12-24 恢复 FXS 电话口与 IPTV v2；FTTR 保持不装）
 # 主题：MaoFan，左上角品牌 Mr.W。语法见 workflow「校验关键包」步骤。
@@ -26,8 +26,16 @@ luci-compat
 luci-lua-runtime
 ucode-mod-lua
 
-# 唯一第三方插件：BeeconMini 自组网 AC（bxplug，自带 LuCI）
-bxplug
+# 4 个第三方插件
+luci-app-homeproxy
+sing-box-tiny
+luci-i18n-homeproxy-zh-cn
+luci-app-ddns
+ddns-scripts
+luci-app-openlist
+openlist
+@immortalwrt:vlmcsd
+@immortalwrt:luci-app-vlmcsd
 
 # MaoFan 主题 4 包
 maofan-data
@@ -44,10 +52,11 @@ kmod-wireguard
 kmod-tcp-bbr
 ip-full
 
-# DNS + DHCPv4：必须安装普通 dnsmasq
-# 2026-12-24 踩坑：缺了它固件里只剩 odhcpd-ipv6only（不支持 DHCPv4），
-# 客户端拿不到 IP。显式校验防止 defconfig 静默剔除。
-dnsmasq
+# DNS + DHCPv4 + nftset：必须安装 dnsmasq-full
+# 2026-12-24 踩坑：缺了它固件里只剩 odhcpd-ipv6only（不支持 DHCPv4），客户端拿不到 IP。
+# 2026-12-26 踩坑：基础版 dnsmasq 没有 nftset（no-nftset），HomeProxy GFWLIST 模式的
+# gfw_list.conf 含 nftset= 指令会让 dnsmasq 崩溃循环、整个 DNS 挂掉，必须用 full 版。
+dnsmasq-full
 
 # FXS 电话口 + H.248 语音网关（2026-12-24 恢复）
 audio-support
@@ -92,12 +101,3 @@ luci-i18n-rtl9617c-iptv-v2-zh-cn
 !luci-app-dockerman
 !luci-app-rtl9617c-qos
 !tyfza1-fttr-olt
-!luci-app-homeproxy
-!sing-box-tiny
-!luci-i18n-homeproxy-zh-cn
-!luci-app-ddns
-!ddns-scripts
-!luci-app-openlist
-!openlist
-!vlmcsd
-!luci-app-vlmcsd
