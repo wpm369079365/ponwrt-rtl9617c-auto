@@ -2,12 +2,12 @@
 
 Realtek **RTL9617C（Taurus）** 光猫多机型固件定制构建（按芯片命名，同一仓库覆盖 10 款机型）。基于上游 [`crysister/rtl9617c-immortalwrt`](https://github.com/crysister/rtl9617c-immortalwrt) 的 GitHub Actions 流水线，默认配置面向 **友华 PT1570-H10-CT 2.5G**，也可在下拉里选择任意 RTL9617C 机型。
 
-当前构建配置：
-- **默认源码：`crysister/rtl9617c-immortalwrt`**（`master` 分支，ImmortalWrt 树，内核 6.18；`immortalwrt` feeds 自带 **KMS / vlmcsd + LuCI 管理页**）
-- **插件组合（精简）**：`homeproxy`（sing-box-tiny）、`KMS/vlmcsd`、`OpenList`、`DDNS`、`MaoFan` 主题（左上角品牌 Mr.W）
+当前构建配置（2026-12-26 更新）：
+- **默认源码：`crysister/rtl9617c-immortalwrt`**（`master` 分支，ImmortalWrt 树，内核 6.18）
+- **第三方插件只保留 `BeeconMini` 自组网**（`bxplug` 预编译 aarch64_cortex-a53 ipk，自带 LuCI 管理页）+ **`MaoFan` 主题**（左上角品牌 Mr.W）
+- **已移除**：`DDNS` / `homeproxy` / `KMS(vlmcsd)` / `OpenList`，以及 frpc / zerotier / upnp / filebrowser / OpenClash / honk / gecoosac / pkg-installer / 温度挂件
 - **DNS/DHCP**：显式启用普通 `dnsmasq`（DNS + DHCPv4），DHCPv6/RA 由 `odhcpd-ipv6only` 提供 —— 缺 dnsmasq 会导致客户端无法自动获取 IP
 - **光猫原生功能全部保留**：PON / PE / QoS-v2 / **FXS 电话口（H.248）** / **IPTV v2 组播套件**（FTTR 保持不装）
-- 已移除：frpc / zerotier / upnp / filebrowser / OpenClash / honk / gecoosac / pkg-installer / 温度挂件
 - **默认机型：`youhua_pt1570_h10_ct_2p5g`**（Actions 下拉可选任意机型，含 PT1500 / PT1570 / TYFZA1 / TYFCA1 系列；`all` = 全部一起编）
 
 ---
@@ -91,13 +91,10 @@ Realtek **RTL9617C（Taurus）** 光猫多机型固件定制构建（按芯片�
 
 | 插件 | 本体 / 关键依赖 | 来源说明 |
 |---|---|---|
-| `luci-app-homeproxy` | `sing-box-tiny`、`firewall4`、`kmod-nft-tproxy`、`ucode-mod-digest` | `immortalwrt/luci` feed 自带 UI；`sing-box-tiny` 来自官方 `packages`（精简版，去掉 `libcronet`） |
-| `luci-app-ddns` | `ddns-scripts` | 官方 `luci` / `packages` feed |
-| `luci-app-openlist` | `openlist` | 官方 `luci` / `packages` feed |
-| `vlmcsd` / `luci-app-vlmcsd` | `vlmcsd` | `immortalwrt` feeds（仅 `crysister` 源，`configs/kms-immortalwrt.config` 按源追加） |
+| `bxplug`（BeeconMini 自组网 AC） | `uci`、`luci-compat`、`luci-lua-runtime` | `diy-part1.sh` 从 `istoreos/istore-repo` 拉取 `aarch64_cortex-a53` 预编译 ipk（v2.0.12+），解包打入 `package/custom/bxplug`；ipk 自带 `controller/beeconmini.lua` 与 `view/beeconmini/*` |
 | `luci-theme-maofan`（MaoFan 主题） | `luci-app-maofan`、`maofan-data`、`maofan-stun` | `diy-part1.sh` 从 `huladabang/luci-theme-maofan` 拉取 4 个包到 `package/custom`；`files/etc/uci-defaults/99-maofan-default` 首次开机切为默认主题并设品牌名 `Mr.W` |
 
-> 若将 `source` 切换为 `crysister/rtl9617c-immortalwrt`（其 feeds 自带 `immortalwrt/luci`），`diy-part1.sh` 会自动检测并跳过重复克隆 `luci-app-homeproxy` 与 `luci-app-zerotier`，避免重名包冲突。
+> 2026-12-26 起 `DDNS` / `homeproxy` / `KMS(vlmcsd)` / `OpenList` 已从配置与必选包校验清单中全部移除。
 
 ### 3. IPTV 与组播说明
 
@@ -119,7 +116,7 @@ Realtek **RTL9617C（Taurus）** 光猫多机型固件定制构建（按芯片�
 | `.github/required-packages.txt` | `defconfig` 后的必选包与禁装包（`!` 前缀）硬校验清单 |
 | `configs/rtl9617c.config` | RTL9617C 基准配置（公共套件 + 中文 LuCI + 附加插件组合） |
 | `configs/release.config` | 额外网络增强包（BBR / CAKE / flow offload / WireGuard / tproxy / UPnP 等），自动叠加 |
-| `diy-part1.sh` | feeds update 前拉取 MaoFan 4 包与 FTTR feeds 到 `package/custom` / feeds |
+| `diy-part1.sh` | feeds update 前拉取 BeeconMini `bxplug` ipk、MaoFan 4 包与 FTTR feeds 到 `package/custom` / feeds |
 | `diy-part2.sh` | 配置加载后设置默认时区 `Asia/Shanghai`、校验 `files/` 合并与 `iptv.m3u8`、QoS 显示名去 v2、rust LLVM 修复 |
 | `files/etc/uci-defaults/99-maofan-default` | 首次开机激活 MaoFan 主题并设品牌名 `Mr.W` |
 | `files/www/iptv.m3u8` | 自定义 IPTV 直播列表，打包至固件 `/www/iptv.m3u8` |

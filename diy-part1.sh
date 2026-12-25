@@ -5,12 +5,11 @@
 # Description: RTL9617C OpenWrt DIY script part 1（在 feeds update 之前运行，cwd = openwrt 根目录）
 #
 # 本仓库（Actions-OpenWrt-RTL9617C）用途：
-#   把 lyq1996/rtl9617c-openwrt（默认 refactor 分支）编成固件，内置常用插件组合：
-#     - RTL9617C 全套原生 PON / PE / QoS-v2 / FXS / WFO（来自 feeds/rtl9617c）
-#     - luci-app-frpc + frpc（官方 luci / packages feed）
-#     - luci-app-zerotier（官方 OpenWrt luci 缺此包，从 immortalwrt/luci 稀疏拉取）+ zerotier（官方 packages feed）
-#     - luci-app-homeproxy（官方 OpenWrt luci 缺此包，从 immortalwrt/homeproxy 拉取）+ sing-box（官方 packages feed）
-#     - gecoosac + luci-app-gecoosac（laipeng668/luci-app-gecoosac）
+#   基于 crysister/rtl9617c-immortalwrt 编译固件，当前插件组合：
+#     - RTL9617C 全套原生 PON / PE / QoS-v2 / FXS(H.248) / IPTV v2（来自 feeds/rtl9617c）
+#     - BeeconMini 自组网 AC 插件 bxplug（istoreos/istore-repo 预编译 aarch64 ipk）
+#     - MaoFan 主题 4 包（huladabang/luci-theme-maofan）
+#     - 已移除：ddns / homeproxy / KMS / OpenList / OpenClash / frpc / zerotier / gecoosac 等
 #
 
 set -o pipefail
@@ -132,20 +131,20 @@ else
 fi
 
 # ---------------------------------------------------------
-# 插件开关（2026-12-16 精简：仅 homeproxy / KMS / openlist / ddns）
-#   KMS(vlmcsd)、openlist、ddns、homeproxy 均由 immortalwrt feeds 提供，
-#   只需在 .config 里 =y，无需在此 clone。honk / openclash / gecoosac /
-#   zerotier / filebrowser / pkg-installer / squishybird 全部关闭。
+# 插件开关（2026-12-26 精简：仅 BeeconMini 自组网 AC 插件 bxplug）
+#   ddns / homeproxy / KMS(vlmcsd) / openlist 全部关闭；
+#   honk / openclash / gecoosac / zerotier / filebrowser / pkg-installer /
+#   squishybird 也全部关闭。
 # ---------------------------------------------------------
 ADD_GECOOSAC=false       # 集客 AC（不需要）
-ADD_HOMEPROXY=true       # 由 immortalwrt/luci feed 自带；非 immortal 源时才 clone
+ADD_HOMEPROXY=false      # 已移除
 ADD_ZEROTIER_LUCI=false  # 不需要
-ADD_OPENCLASH=false      # 用户不需要 OpenClash（已有 homeproxy）
+ADD_OPENCLASH=false      # 不需要
 ADD_PASSWALL2=false
 ADD_MOSDNS=false
 ADD_LUCKY=false
 
-echo "✅ 精简变体：仅 homeproxy / KMS / openlist / ddns + 光猫原生功能 + MaoFan 主题"
+echo "✅ 精简变体：仅 BeeconMini(bxplug) + 光猫原生功能 + MaoFan 主题"
 
 USES_IMMORTAL_LUCI=false
 if [ -f feeds.conf.default ] && grep -qi 'immortalwrt/luci' feeds.conf.default; then
@@ -175,6 +174,69 @@ else
   echo "::error::MaoFan 主题源码拉取失败"
   exit 1
 fi
+
+# ---------------------------------------------------------
+# BeeconMini 自组网 AC 插件（bxplug，aarch64_cortex-a53 预编译 ipk）
+# 来源：istoreos/istore-repo（linkease/istore-repo 已迁移至此）
+#   bin/packages/aarch64_cortex-a53/nas/bxplug_<ver>_aarch64_cortex-a53.ipk
+# 该 ipk 自带 LuCI 控制器与页面（controller/beeconmini.lua + view/beeconmini/*），
+# 解出 data.tar.gz 打入 rootfs 即可；依赖 libc/uci，界面需 luci-compat +
+# luci-lua-runtime（均已在 configs/rtl9617c.config 显式启用）。
+# ---------------------------------------------------------
+BX_DIR="$PKG_DIR/bxplug"
+mkdir -p "$BX_DIR"
+BX_API="https://api.github.com/repos/istoreos/istore-repo/contents/bin/packages/aarch64_cortex-a53/nas"
+BX_FILE=$(curl -fsSL --retry 3 "$BX_API" 2>/dev/null \
+  | grep -oE 'bxplug_[0-9]+\.[0-9]+\.[0-9]+(-[0-9]+)?_aarch64_cortex-a53\.ipk' \
+  | sort -V | tail -n 1 || true)
+BX_VER=$(printf '%s' "$BX_FILE" | sed -nE 's/^bxplug_([0-9]+\.[0-9]+\.[0-9]+(-[0-9]+)?_aarch64_cortex-a53\.ipk)$/\1/p')
+if [ -z "$BX_FILE" ]; then
+  BX_VER="2.0.12"
+  BX_FILE="bxplug_${BX_VER}_aarch64_cortex-a53.ipk"
+  echo "::warning::istore-repo API 未返回 bxplug，回退固定版本 $BX_VER"
+fi
+BX_URL="https://github.com/istoreos/istore-repo/raw/refs/heads/main/bin/packages/aarch64_cortex-a53/nas/$BX_FILE"
+curl -fsSL --retry 3 -o "$BX_DIR/$BX_FILE" "$BX_URL" \
+  || { echo "::error::下载 BeeconMini bxplug 失败: $BX_URL"; exit 1; }
+if [ "$(head -c 8 "$BX_DIR/$BX_FILE")" != '!<arch>' ]; then
+  echo "::error::$BX_FILE 不是有效 ipk（下载内容异常）"
+  exit 1
+fi
+cat << EOF > "$BX_DIR/Makefile"
+include \$(TOPDIR)/rules.mk
+
+PKG_NAME:=bxplug
+PKG_VERSION:=${BX_VER}
+PKG_RELEASE:=1
+BX_IPK:=\$(CURDIR)/${BX_FILE}
+
+include \$(INCLUDE_DIR)/package.mk
+
+define Package/bxplug
+  SECTION:=net
+  CATEGORY:=Network
+  TITLE:=BeeconMini AC (self-organizing network)
+  DEPENDS:=+uci +luci-compat +luci-lua-runtime
+endef
+
+define Package/bxplug/description
+  BeeconMini AC controller (prebuilt aarch64_cortex-a53 ipk, includes LuCI UI).
+endef
+
+define Build/Compile
+endef
+
+define Package/bxplug/install
+	\$(INSTALL_DIR) \$(PKG_BUILD_DIR)/bxplug_tmp
+	tar -C \$(PKG_BUILD_DIR)/bxplug_tmp -xzf \$(BX_IPK)
+	\$(INSTALL_DIR) \$(1)
+	tar -C \$(1) -xzf \$(PKG_BUILD_DIR)/bxplug_tmp/data.tar.gz
+	rm -rf \$(PKG_BUILD_DIR)/bxplug_tmp
+endef
+
+\$(eval \$(call BuildPackage,bxplug))
+EOF
+echo "✅ 已注入 BeeconMini bxplug 包: $BX_FILE"
 
 # ---------------------------------------------------------
 # homeproxy（immortalwrt/homeproxy：UI + 守护进程，依赖 +sing-box）
@@ -301,6 +363,11 @@ fi
 # ---------------------------------------------------------
 # 校验：默认开启的插件必须拉到，否则 defconfig 会静默剔除
 # ---------------------------------------------------------
+if [ ! -f "$BX_DIR/Makefile" ]; then
+  echo "::error::bxplug Makefile 未生成，config 里的 CONFIG_PACKAGE_bxplug=y 会被 defconfig 剔除"
+  exit 1
+fi
+
 if [ "$ADD_GECOOSAC" = "true" ]; then
   for d in gecoosac luci-app-gecoosac; do
     if [ ! -f "$PKG_DIR/$d/Makefile" ]; then

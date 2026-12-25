@@ -260,13 +260,6 @@ jobs:
           done < configs/release.config
         fi
 
-        # KMS（vlmcsd + luci-app-vlmcsd）只在 crysister/immortalwrt 的
-        # immortalwrt feeds 里存在；其它源码不追加，避免 defconfig 静默剔除。
-        if [ "${SOURCE}" = "crysister/rtl9617c-immortalwrt" ] && [ -e configs/kms-immortalwrt.config ]; then
-          echo "--- 叠加 configs/kms-immortalwrt.config（KMS / vlmcsd） ---"
-          cat configs/kms-immortalwrt.config >> openwrt/.config
-        fi
-
         # 把仓库自带的 files/ 合并进源码树（MaoFan 主题 uci-defaults、IPTV 列表等）。
         # ⚠ 不能写 `mv files openwrt/files`：上游源码树本身已有 files/（含 www/），
         #   mv 会把我们的目录塞进 openwrt/files/files/...，固件里全部丢失
