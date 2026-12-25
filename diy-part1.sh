@@ -198,8 +198,12 @@ fi
 BX_URL="https://github.com/istoreos/istore-repo/raw/refs/heads/main/bin/packages/aarch64_cortex-a53/nas/$BX_FILE"
 curl -fsSL --retry 3 -o "$BX_DIR/$BX_FILE" "$BX_URL" \
   || { echo "::error::下载 BeeconMini bxplug 失败: $BX_URL"; exit 1; }
-if [ "$(head -c 8 "$BX_DIR/$BX_FILE")" != '!<arch>' ]; then
-  echo "::error::$BX_FILE 不是有效 ipk（下载内容异常）"
+# istore-repo 的 ipk 实际是 gzip 压缩的 tar（内含 debian-binary / data.tar.gz / control.tar.gz），
+# 不是传统 ar 归档，故同时接受 !<arch> 与 gzip 魔数 1f8b。
+BX_MAGIC=$(od -An -tx1 -N2 "$BX_DIR/$BX_FILE" | tr -d ' \n')
+BX_AR=$(head -c 8 "$BX_DIR/$BX_FILE" 2>/dev/null | tr -d '\0')
+if [ "$BX_MAGIC" != "1f8b" ] && [ "$BX_AR" != '!<arch>' ]; then
+  echo "::error::$BX_FILE 不是有效 ipk（magic=$BX_MAGIC，下载内容异常）"
   exit 1
 fi
 cat << EOF > "$BX_DIR/Makefile"
@@ -227,11 +231,8 @@ define Build/Compile
 endef
 
 define Package/bxplug/install
-	\$(INSTALL_DIR) \$(PKG_BUILD_DIR)/bxplug_tmp
-	tar -C \$(PKG_BUILD_DIR)/bxplug_tmp -xzf \$(BX_IPK)
 	\$(INSTALL_DIR) \$(1)
-	tar -C \$(1) -xzf \$(PKG_BUILD_DIR)/bxplug_tmp/data.tar.gz
-	rm -rf \$(PKG_BUILD_DIR)/bxplug_tmp
+	tar -xzOf \$(BX_IPK) ./data.tar.gz | tar -C \$(1) -xzf -
 endef
 
 \$(eval \$(call BuildPackage,bxplug))
